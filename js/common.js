@@ -52,6 +52,28 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  var footerCols = Array.prototype.slice.call(document.querySelectorAll('.footer-grid > div'));
+  footerCols.forEach(function (col) {
+    var heading = col.querySelector('h4');
+    if (!heading) return;
+    heading.setAttribute('role', 'button');
+    heading.setAttribute('tabindex', '0');
+    heading.setAttribute('aria-expanded', 'false');
+    function toggleCol() {
+      if (window.innerWidth > 760) return;
+      var willOpen = !col.classList.contains('footer-open');
+      col.classList.toggle('footer-open', willOpen);
+      heading.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+    heading.addEventListener('click', toggleCol);
+    heading.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCol();
+      }
+    });
+  });
+
   var yearEl = document.querySelector('.footer-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
