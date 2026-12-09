@@ -18,6 +18,11 @@ document.addEventListener('DOMContentLoaded', function () {
     trigger.setAttribute('aria-haspopup', 'true');
     trigger.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (window.innerWidth <= 860) {
+        e.preventDefault();
+      } else {
+        return;
+      }
       var willOpen = !group.classList.contains('open');
       groups.forEach(function (g) {
         g.classList.remove('open');
