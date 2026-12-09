@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to Base64 Converter Online Free — ToolNest</title>
+<meta name="description" content="Convert any image to a Base64 string or data URI instantly, free in your browser — no upload required.">
+<link rel="canonical" href="https://priyaborda.github.io/toolnest/tools/image-to-base64.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image to Base64 Converter Online Free — ToolNest">
+<meta property="og:description" content="Convert any image to a Base64 string or data URI instantly, free in your browser — no upload required.">
+<meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/image-to-base64.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  textarea{
+    width:100%;min-height:160px;padding:16px;border:1px solid var(--border);border-radius:8px;
+    font-family:ui-monospace,Consolas,monospace;font-size:12.5px;resize:vertical;outline:none;word-break:break-all;
+  }
+  textarea:focus{border-color:var(--gold);}
+  .b64-preview{display:flex;gap:18px;align-items:center;margin:18px 0;flex-wrap:wrap;}
+  .b64-preview img{max-width:140px;max-height:140px;border-radius:8px;border:1px solid var(--border);display:block;}
+  .b64-meta{font-size:13.5px;color:var(--muted);}
+  .b64-meta strong{color:var(--text);}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="../pages/pdf-tools.html" class="nav-trigger">PDF Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/merge-pdf.html">Merge PDF</a>
+            <a href="../tools/split-pdf.html">Split PDF</a>
+            <a href="../tools/compress-pdf.html">Compress PDF</a>
+            <a href="../tools/pdf-to-jpg.html">PDF to JPG</a>
+            <a href="../tools/jpg-to-pdf.html">JPG to PDF</a>
+            <a href="../tools/rotate-pdf.html">Rotate PDF</a>
+            <a href="../tools/word-to-pdf.html">Word to PDF</a>
+            <a href="../tools/pdf-to-word.html">PDF to Word</a>
+            <a href="../tools/unlock-pdf.html">Unlock PDF</a>
+            <a href="../tools/watermark-pdf.html">Watermark PDF</a>
+            <a href="../tools/sign-pdf.html">Sign PDF</a>
+            <a href="../tools/organize-pdf.html">Organize PDF</a>
+            <a href="../tools/page-numbers.html">Page Numbers</a>
+            <a href="../tools/crop-pdf.html">Crop PDF</a>
+            <a href="../tools/html-to-pdf.html">HTML to PDF</a>
+            <a href="../tools/pdf-to-powerpoint.html">PDF to PowerPoint</a>
+            <a href="../tools/excel-to-pdf.html">Excel to PDF</a>
+            <a href="../tools/compare-pdf.html">Compare PDF</a>
+          </div>
+          <a href="../pages/pdf-tools.html" class="mega-viewall">View all PDF tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/image-tools.html" class="nav-trigger">Image Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/compress-image.html">Compress Image</a>
+            <a href="../tools/convert-image.html">Convert Image</a>
+            <a href="../tools/resize-image.html">Resize Image</a>
+            <a href="../tools/remove-background.html">Remove Background</a>
+            <a href="../tools/crop-image.html">Crop Image</a>
+            <a href="../tools/upscale-image.html">Upscale Image</a>
+          </div>
+          <a href="../pages/image-tools.html" class="mega-viewall">View all Image tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/other-tools.html" class="nav-trigger">Other Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/qr-generator.html">QR Code Generator</a>
+            <a href="../tools/password-generator.html">Password Generator</a>
+            <a href="../tools/word-counter.html">Word Counter</a>
+            <a href="../tools/unit-converter.html">Unit Converter</a>
+            <a href="../tools/barcode-generator.html">Barcode Generator</a>
+            <a href="../tools/case-converter.html">Case Converter</a>
+            <a href="../tools/image-to-base64.html">Image to Base64</a>
+            <a href="../tools/svg-to-css.html">SVG to CSS</a>
+            <a href="../tools/shipping-label-crop.html">Shipping Label Crop</a>
+          </div>
+          <a href="../pages/other-tools.html" class="mega-viewall">View all Other tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/calculators.html" class="nav-trigger">Calculators</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../calculators/bmi-calculator.html">BMI Calculator</a>
+            <a href="../calculators/age-calculator.html">Age Calculator</a>
+            <a href="../calculators/emi-calculator.html">EMI Calculator</a>
+            <a href="../calculators/percentage-calculator.html">Percentage Calculator</a>
+            <a href="../calculators/gst-calculator.html">GST Calculator</a>
+            <a href="../calculators/sip-calculator.html">SIP Calculator</a>
+          </div>
+          <a href="../pages/calculators.html" class="mega-viewall">View all Calculators &rarr;</a>
+        </div>
+      </div>
+    <a href="../pages/about.html">About</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<main class="container" id="main-content">
+  <div class="breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep">/</span><a href="../pages/other-tools.html">Other Tools</a><span class="crumb-sep">/</span><span class="crumb-current">Image to Base64</span></div>
+  <div class="tool-header">
+    <h1>🧬 Image to Base64</h1>
+    <p>Convert any image into a Base64-encoded string or data URI you can paste directly into HTML, CSS or JSON.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon" aria-hidden="true">🖼️</div>
+      <p><strong>Click to choose an image</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <div id="resultWrap" style="display:none;">
+      <div class="b64-preview">
+        <img id="previewImg" alt="Preview">
+        <div class="b64-meta">
+          <div><strong id="fileName"></strong></div>
+          <div id="fileMeta"></div>
+        </div>
+      </div>
+      <textarea id="base64Output" readonly></textarea>
+      <div class="actions-row" style="justify-content:center;margin-top:16px;">
+        <button class="btn btn-gold" id="copyBtn">Copy Base64</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another</button>
+      </div>
+    </div>
+
+    <p class="note">🔒 Privacy: Conversion happens locally in your browser — your image is never uploaded anywhere.</p>
+  </div>
+
+  <section class="extra-section">
+    <h2>How to Use Image to Base64</h2>
+    <ol class="steps-list">
+      <li><strong>Upload your image</strong><span>Click the dropzone or drag and drop any JPG, PNG, WebP, GIF or SVG file.</span></li>
+      <li><strong>Get the Base64 string</strong><span>The full data URI appears instantly in the text box below.</span></li>
+      <li><strong>Copy it</strong><span>Click "Copy Base64" to copy the data URI to your clipboard.</span></li>
+      <li><strong>Paste it anywhere</strong><span>Use it directly as an `&lt;img src="..."&gt;` value, a CSS `background-image`, or inside JSON.</span></li>
+    </ol>
+  </section>
+
+  <section class="extra-section">
+    <h2>About Image to Base64</h2>
+    <p>Image to Base64 encodes your image's binary data as a text string (a data URI), which you can embed directly inside HTML, CSS or JSON without hosting a separate image file. This is handy for small icons, email templates, or inline assets where an extra network request isn't worth it. Everything is encoded locally in your browser — your image is never uploaded to a server.</p>
+  </section>
+
+  <section class="extra-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button type="button" class="faq-q">What format is the output?</button>
+      <div class="faq-a"><p>The output is a full data URI, e.g. <code>data:image/png;base64,iVBORw0KG...</code> — ready to paste directly as an image source or CSS background value.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Does Base64 encoding increase file size?</button>
+      <div class="faq-a"><p>Yes, Base64 text is roughly 33% larger than the original binary file. It's best suited for small images like icons or logos rather than large photos.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Is my image uploaded anywhere?</button>
+      <div class="faq-a"><p>No. The conversion uses your browser's built-in FileReader API entirely on your device — your image never leaves your computer.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">What image formats are supported?</button>
+      <div class="faq-a"><p>Any image type your browser can read, including JPG, PNG, WebP, GIF and SVG.</p></div>
+    </div>
+  </section>
+
+  <section class="extra-section">
+    <h2>Related Tools</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="../tools/svg-to-css.html"><div class="tool-icon" aria-hidden="true">🎨</div><h3>SVG to CSS</h3><p>Turn SVG code into a ready-to-use CSS snippet.</p></a>
+      <a class="tool-card" href="../tools/convert-image.html"><div class="tool-icon" aria-hidden="true">🔁</div><h3>Convert Image</h3><p>Convert between JPG, PNG and WebP.</p></a>
+      <a class="tool-card" href="../tools/compress-image.html"><div class="tool-icon" aria-hidden="true">📉</div><h3>Compress Image</h3><p>Reduce JPG / PNG file size in seconds.</p></a>
+      <a class="tool-card" href="../tools/qr-generator.html"><div class="tool-icon" aria-hidden="true">🔳</div><h3>QR Code Generator</h3><p>Create a free QR code for text, link or contact.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;"><span class="logo-mark">TN</span>Tool<span>Nest</span></div>
+        <p style="font-size:13.5px;max-width:280px;">Free online PDF, image &amp; calculator tools. Everything runs locally in your browser &mdash; your files are never uploaded to any server.</p>
+      </div>
+      <div class="footer-pdf-col">
+        <h4>PDF Tools</h4>
+        <ul class="footer-pdf-list">
+          <li><a href="../tools/merge-pdf.html">Merge PDF</a></li>
+          <li><a href="../tools/split-pdf.html">Split PDF</a></li>
+          <li><a href="../tools/compress-pdf.html">Compress PDF</a></li>
+          <li><a href="../tools/pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="../tools/jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="../tools/rotate-pdf.html">Rotate PDF</a></li>
+          <li><a href="../tools/word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="../tools/pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="../tools/unlock-pdf.html">Unlock PDF</a></li>
+          <li><a href="../tools/watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="../tools/sign-pdf.html">Sign PDF</a></li>
+          <li><a href="../tools/organize-pdf.html">Organize PDF</a></li>
+          <li><a href="../tools/page-numbers.html">Page Numbers</a></li>
+          <li><a href="../tools/crop-pdf.html">Crop PDF</a></li>
+          <li><a href="../tools/html-to-pdf.html">HTML to PDF</a></li>
+          <li><a href="../tools/pdf-to-powerpoint.html">PDF to PowerPoint</a></li>
+          <li><a href="../tools/excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="../tools/compare-pdf.html">Compare PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="../tools/compress-image.html">Compress Image</a></li>
+          <li><a href="../tools/convert-image.html">Convert Image</a></li>
+          <li><a href="../tools/resize-image.html">Resize Image</a></li>
+          <li><a href="../tools/remove-background.html">Remove Background</a></li>
+          <li><a href="../tools/crop-image.html">Crop Image</a></li>
+          <li><a href="../tools/upscale-image.html">Upscale Image</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Other Tools</h4>
+        <ul>
+          <li><a href="../tools/qr-generator.html">QR Code Generator</a></li>
+          <li><a href="../tools/password-generator.html">Password Generator</a></li>
+          <li><a href="../tools/word-counter.html">Word Counter</a></li>
+          <li><a href="../tools/unit-converter.html">Unit Converter</a></li>
+          <li><a href="../tools/barcode-generator.html">Barcode Generator</a></li>
+          <li><a href="../tools/case-converter.html">Case Converter</a></li>
+          <li><a href="../tools/image-to-base64.html">Image to Base64</a></li>
+          <li><a href="../tools/svg-to-css.html">SVG to CSS</a></li>
+          <li><a href="../tools/shipping-label-crop.html">Shipping Label Crop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="../calculators/bmi-calculator.html">BMI Calculator</a></li>
+          <li><a href="../calculators/age-calculator.html">Age Calculator</a></li>
+          <li><a href="../calculators/emi-calculator.html">EMI Calculator</a></li>
+          <li><a href="../calculators/percentage-calculator.html">Percentage Calculator</a></li>
+          <li><a href="../calculators/gst-calculator.html">GST Calculator</a></li>
+          <li><a href="../calculators/sip-calculator.html">SIP Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/faq.html">FAQ</a>
+        <a href="../pages/contact.html">Contact</a>
+        <a href="../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../pages/terms-of-service.html">Terms of Service</a>
+      </div>
+      &copy; <span class="footer-year"></span> ToolNest. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var resultWrap = document.getElementById('resultWrap');
+  var previewImg = document.getElementById('previewImg');
+  var fileName = document.getElementById('fileName');
+  var fileMeta = document.getElementById('fileMeta');
+  var base64Output = document.getElementById('base64Output');
+  var copyBtn = document.getElementById('copyBtn');
+  var clearBtn = document.getElementById('clearBtn');
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function handleFile(f) {
+    if (!/^image\//.test(f.type)) { alert('Please select an image file.'); return; }
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var dataUri = e.target.result;
+      previewImg.src = dataUri;
+      fileName.textContent = f.name;
+      fileMeta.textContent = formatBytes(f.size) + ' original · ' + formatBytes(dataUri.length) + ' as Base64';
+      base64Output.value = dataUri;
+      resultWrap.style.display = 'block';
+    };
+    reader.readAsDataURL(f);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    resultWrap.style.display = 'none';
+    base64Output.value = '';
+  });
+
+  copyBtn.addEventListener('click', function () {
+    if (!base64Output.value) return;
+    base64Output.select();
+    navigator.clipboard && navigator.clipboard.writeText(base64Output.value);
+    copyBtn.textContent = 'Copied!';
+    setTimeout(function () { copyBtn.textContent = 'Copy Base64'; }, 1500);
+  });
+</script>
+</body>
+</html>
