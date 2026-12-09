@@ -206,7 +206,7 @@ html{overflow-x:hidden;}
     background:var(--ink-2);
     flex-direction:column;
     align-items:stretch;
-    padding:86px 0 28px;
+    padding:0 0 28px;
     gap:0;
     display:flex;
     border-bottom:none;
@@ -226,16 +226,23 @@ html{overflow-x:hidden;}
   }
   .main-nav::before{
     content:'Menu';
-    position:absolute;
-    top:38px;
-    left:26px;
+    position:sticky;
+    top:0;
+    z-index:5;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    height:72px;
+    box-sizing:border-box;
+    padding:0 26px;
+    background:var(--ink);
     font-family:'Inter',sans-serif;
     font-size:11px;
     font-weight:700;
     letter-spacing:.2em;
     text-transform:uppercase;
     color:var(--brass-light);
-    opacity:.8;
+    border-bottom:1px solid rgba(201,154,74,0.18);
   }
   .nav-toggle{
     display:flex;align-items:center;justify-content:center;
@@ -276,7 +283,7 @@ html{overflow-x:hidden;}
   .nav-group.open .mega-panel{
     max-height:1400px;
     opacity:1;
-    padding:6px 0 16px;
+    padding:6px 0 0;
   }
   .mega-panel::before{display:none;}
   .mega-panel-grid{grid-template-columns:1fr;gap:0;}
@@ -287,11 +294,12 @@ html{overflow-x:hidden;}
     border-radius:0;
   }
   .mega-panel a:hover{background:rgba(255,255,255,0.04);color:#fff;}
-  .mega-panel-grid a:last-child{padding-bottom:4px;}
+  .mega-panel-grid a:last-child{padding-bottom:10px;}
   .mega-panel .mega-viewall{
     margin:0;
-    padding:8px 26px 0;
+    padding:10px 26px 14px 46px;
     border-top:1px solid rgba(201,154,74,0.12);
+    border-bottom:1px solid rgba(201,154,74,0.1);
     color:var(--brass-light);
     font-size:11.5px;
   }
@@ -869,8 +877,10 @@ html.nav-locked,body.nav-locked{overflow:hidden;height:100%;}
   .footer-grid>div:first-child{padding-bottom:18px;}
   .footer-grid>div{grid-column:auto;width:100%;}
   .footer-pdf-col{grid-column:auto;}
-  .footer-grid>div:not(:first-child){
+  .footer-grid>div:not(:first-child):not(:last-child){
     border-bottom:1px solid rgba(201,154,74,0.14);
+  }
+  .footer-grid>div:not(:first-child){
     padding-top:14px;
   }
   .footer-grid>div:not(:first-child) h4{
