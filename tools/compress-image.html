@@ -27,7 +27,8 @@
     {"@type":"Question","name":"Will compressing reduce image quality?","acceptedAnswer":{"@type":"Answer","text":"Some quality loss is normal with JPEG/WebP compression, but at 70-85% quality it's usually invisible to the eye while cutting file size significantly. PNG compression is lossless, so quality stays identical."}},
     {"@type":"Question","name":"What's the best format for small file size?","acceptedAnswer":{"@type":"Answer","text":"WebP typically gives the smallest files at a given quality level, followed by JPEG. PNG is best for graphics with sharp edges or transparency but produces larger files for photos."}},
     {"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"No hard limit is enforced — the tool processes the image using your browser's memory, so very large images (tens of megapixels) may take a moment longer on older devices."}},
-    {"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens entirely in your browser using JavaScript — your image file never leaves your device."}}
+    {"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens entirely in your browser using JavaScript — your image file never leaves your device."}},
+    {"@type":"Question","name":"Can I compress an image to a specific file size like 50KB?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to \"Target file size\" mode, pick or enter a KB target (such as 20KB, 50KB, 100KB or 200KB), and the tool automatically searches for the quality level that gets closest to it."}}
   ]
 }
 </script>
@@ -47,6 +48,9 @@
             <a href="../tools/compress-pdf.html">Compress PDF</a>
             <a href="../tools/pdf-to-jpg.html">PDF to JPG</a>
             <a href="../tools/jpg-to-pdf.html">JPG to PDF</a>
+            <a href="../tools/pdf-to-png.html">PDF to PNG</a>
+            <a href="../tools/png-to-pdf.html">PNG to PDF</a>
+            <a href="../tools/scan-to-pdf.html">Scan to PDF</a>
             <a href="../tools/rotate-pdf.html">Rotate PDF</a>
             <a href="../tools/word-to-pdf.html">Word to PDF</a>
             <a href="../tools/pdf-to-word.html">PDF to Word</a>
@@ -54,6 +58,7 @@
             <a href="../tools/watermark-pdf.html">Watermark PDF</a>
             <a href="../tools/sign-pdf.html">Sign PDF</a>
             <a href="../tools/organize-pdf.html">Organize PDF</a>
+            <a href="../tools/delete-pdf-pages.html">Delete PDF Pages</a>
             <a href="../tools/page-numbers.html">Page Numbers</a>
             <a href="../tools/crop-pdf.html">Crop PDF</a>
             <a href="../tools/html-to-pdf.html">HTML to PDF</a>
@@ -74,6 +79,13 @@
             <a href="../tools/remove-background.html">Remove Background</a>
             <a href="../tools/crop-image.html">Crop Image</a>
             <a href="../tools/upscale-image.html">Upscale Image</a>
+          <a href="../tools/rotate-flip-image.html">Rotate &amp; Flip Image</a>
+          <a href="../tools/heic-to-jpg.html">HEIC to JPG</a>
+          <a href="../tools/svg-to-png.html">SVG to PNG</a>
+          <a href="../tools/svg-to-jpg.html">SVG to JPG</a>
+          <a href="../tools/passport-photo-maker.html">Passport Photo Maker</a>
+          <a href="../tools/signature-resize.html">Signature Resize</a>
+          <a href="../tools/photo-signature-joiner.html">Photo &amp; Signature Joiner</a>
           </div>
           <a href="../pages/image-tools.html" class="mega-viewall">View all Image tools &rarr;</a>
         </div>
@@ -125,6 +137,15 @@
           <a href="../pages/shipping-label.html" class="mega-viewall">View all Shipping Label &rarr;</a>
         </div>
       </div>
+      <div class="nav-group">
+        <a href="../pages/guides.html" class="nav-trigger">Guides</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../pages/guides.html">All Guides</a>
+          </div>
+          <a href="../pages/guides.html" class="mega-viewall">View all Guides &rarr;</a>
+        </div>
+      </div>
     <a href="../pages/about.html">About</a>
     </nav>
     <button class="nav-toggle" aria-label="Menu">&#9776;</button>
@@ -150,8 +171,11 @@
     <div id="options" style="display:none;">
       <div class="field-row mt-20">
         <div class="field">
-          <label>Quality: <span id="qVal">70%</span></label>
-          <input type="range" id="quality" min="10" max="95" value="70">
+          <label for="modeSelect">Compression mode</label>
+          <select id="modeSelect">
+            <option value="quality">By quality level</option>
+            <option value="targetsize">By target file size</option>
+          </select>
         </div>
         <div class="field">
           <label for="format">Output format</label>
@@ -161,6 +185,24 @@
             <option value="image/png">PNG</option>
           </select>
         </div>
+      </div>
+      <div class="field-row" id="qualityRow">
+        <div class="field">
+          <label>Quality: <span id="qVal">70%</span></label>
+          <input type="range" id="quality" min="10" max="95" value="70">
+        </div>
+      </div>
+      <div class="field-row" id="targetSizeRow" style="display:none;">
+        <div class="field">
+          <label for="targetKb">Target size (KB)</label>
+          <input type="number" id="targetKb" min="1" value="50">
+        </div>
+      </div>
+      <div class="actions-row" id="presetRow" style="display:none;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline preset-kb" data-kb="20">20 KB</button>
+        <button type="button" class="btn btn-outline preset-kb" data-kb="50">50 KB</button>
+        <button type="button" class="btn btn-outline preset-kb" data-kb="100">100 KB</button>
+        <button type="button" class="btn btn-outline preset-kb" data-kb="200">200 KB</button>
       </div>
       <div class="actions-row">
         <button class="btn btn-gold" id="compressBtn">Compress Image</button>
@@ -183,7 +225,7 @@
     <h2>How to Use the Compress Image Tool</h2>
     <ol class="steps-list">
       <li><strong>Upload your image</strong><span>Click the dropzone or drag and drop a JPG, PNG or WebP file into it.</span></li>
-      <li><strong>Choose a quality level</strong><span>Drag the quality slider — lower values shrink the file more but reduce sharpness.</span></li>
+      <li><strong>Pick a compression mode</strong><span>Choose "By quality level" and drag the slider, or "By target file size" to hit a specific KB size like 20KB, 50KB, 100KB or 200KB.</span></li>
       <li><strong>Pick an output format</strong><span>Keep the original format or switch to JPEG/WebP for smaller results.</span></li>
       <li><strong>Compress and download</strong><span>Click "Compress Image", check the before/after size, then download the result.</span></li>
     </ol>
@@ -191,7 +233,7 @@
 
   <section class="extra-section">
     <h2>About Compress Image</h2>
-    <p>Compress Image shrinks the file size of JPG, PNG and WebP photos directly in your browser, so you can attach them to emails, upload them faster, or fit them under a website's size limit. It uses adjustable quality settings so you can balance smaller file size against visual sharpness, and because everything runs on-device, your photos are never uploaded to a server.</p>
+    <p>Compress Image shrinks the file size of JPG, PNG and WebP photos directly in your browser, so you can attach them to emails, upload them faster, or fit them under a website's size limit. Adjust quality manually, or switch to target-size mode and let the tool automatically search for the quality level that gets closest to a KB target like 20KB, 50KB, 100KB or 200KB — handy for exam forms and portals with strict upload limits. Everything runs on-device, so your photos are never uploaded to a server.</p>
   </section>
 
   <section class="extra-section">
@@ -211,6 +253,10 @@
     <div class="faq-item">
       <button type="button" class="faq-q">Are my images uploaded anywhere?</button>
       <div class="faq-a"><p>No. Compression happens entirely in your browser using JavaScript — your image file never leaves your device.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Can I compress an image to a specific file size like 50KB?</button>
+      <div class="faq-a"><p>Yes. Switch to "Target file size" mode, pick or enter a KB target (such as 20KB, 50KB, 100KB or 200KB), and the tool automatically searches for the quality level that gets closest to it.</p></div>
     </div>
   </section>
 
@@ -240,6 +286,9 @@
           <li><a href="../tools/compress-pdf.html">Compress PDF</a></li>
           <li><a href="../tools/pdf-to-jpg.html">PDF to JPG</a></li>
           <li><a href="../tools/jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="../tools/pdf-to-png.html">PDF to PNG</a></li>
+          <li><a href="../tools/png-to-pdf.html">PNG to PDF</a></li>
+          <li><a href="../tools/scan-to-pdf.html">Scan to PDF</a></li>
           <li><a href="../tools/rotate-pdf.html">Rotate PDF</a></li>
           <li><a href="../tools/word-to-pdf.html">Word to PDF</a></li>
           <li><a href="../tools/pdf-to-word.html">PDF to Word</a></li>
@@ -247,6 +296,7 @@
           <li><a href="../tools/watermark-pdf.html">Watermark PDF</a></li>
           <li><a href="../tools/sign-pdf.html">Sign PDF</a></li>
           <li><a href="../tools/organize-pdf.html">Organize PDF</a></li>
+          <li><a href="../tools/delete-pdf-pages.html">Delete PDF Pages</a></li>
           <li><a href="../tools/page-numbers.html">Page Numbers</a></li>
           <li><a href="../tools/crop-pdf.html">Crop PDF</a></li>
           <li><a href="../tools/html-to-pdf.html">HTML to PDF</a></li>
@@ -264,6 +314,13 @@
           <li><a href="../tools/remove-background.html">Remove Background</a></li>
           <li><a href="../tools/crop-image.html">Crop Image</a></li>
           <li><a href="../tools/upscale-image.html">Upscale Image</a></li>
+        <li><a href="../tools/rotate-flip-image.html">Rotate &amp; Flip Image</a></li>
+        <li><a href="../tools/heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="../tools/svg-to-png.html">SVG to PNG</a></li>
+        <li><a href="../tools/svg-to-jpg.html">SVG to JPG</a></li>
+        <li><a href="../tools/passport-photo-maker.html">Passport Photo Maker</a></li>
+        <li><a href="../tools/signature-resize.html">Signature Resize</a></li>
+        <li><a href="../tools/photo-signature-joiner.html">Photo &amp; Signature Joiner</a></li>
         </ul>
       </div>
       <div>
@@ -310,6 +367,11 @@
   var fileInput = document.getElementById('fileInput');
   var fileInfo = document.getElementById('fileInfo');
   var options = document.getElementById('options');
+  var modeSelect = document.getElementById('modeSelect');
+  var qualityRow = document.getElementById('qualityRow');
+  var targetSizeRow = document.getElementById('targetSizeRow');
+  var presetRow = document.getElementById('presetRow');
+  var targetKbInput = document.getElementById('targetKb');
   var qualityInput = document.getElementById('quality');
   var qVal = document.getElementById('qVal');
   var formatSelect = document.getElementById('format');
@@ -322,6 +384,18 @@
   var currentFile = null, resultBlob = null, outExt = 'jpg';
 
   qualityInput.addEventListener('input', function () { qVal.textContent = this.value + '%'; });
+
+  modeSelect.addEventListener('change', function () {
+    var isTarget = this.value === 'targetsize';
+    qualityRow.style.display = isTarget ? 'none' : 'flex';
+    targetSizeRow.style.display = isTarget ? 'flex' : 'none';
+    presetRow.style.display = isTarget ? 'flex' : 'none';
+    if (isTarget && formatSelect.value === 'image/png') formatSelect.value = 'image/jpeg';
+  });
+
+  document.querySelectorAll('.preset-kb').forEach(function (btn) {
+    btn.addEventListener('click', function () { targetKbInput.value = this.getAttribute('data-kb'); });
+  });
 
   dropzone.addEventListener('click', function () { fileInput.click(); });
   dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
@@ -347,13 +421,29 @@
     currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
   });
 
+  function blobAt(canvas, mime, q) {
+    return new Promise(function (resolve) {
+      canvas.toBlob(resolve, mime, mime === 'image/png' ? undefined : q);
+    });
+  }
+
+  function finishResult(blob, mime) {
+    resultBlob = blob;
+    outExt = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
+    var saved = currentFile.size > 0 ? Math.max(0, Math.round((1 - blob.size / currentFile.size) * 100)) : 0;
+    resultSub.textContent = fmtBytes(currentFile.size) + ' → ' + fmtBytes(blob.size) + (saved > 0 ? ' (' + saved + '% smaller)' : '');
+    previewImg.src = URL.createObjectURL(blob);
+    resultBox.classList.add('show');
+    compressBtn.disabled = false;
+  }
+
   compressBtn.addEventListener('click', function () {
     if (!currentFile) return;
     compressBtn.disabled = true;
     var reader = new FileReader();
     reader.onload = function (e) {
       var img = new Image();
-      img.onload = function () {
+      img.onload = async function () {
         var canvas = document.createElement('canvas');
         canvas.width = img.width;
         canvas.height = img.height;
@@ -361,16 +451,22 @@
         ctx.drawImage(img, 0, 0);
 
         var mime = formatSelect.value;
-        var q = parseInt(qualityInput.value) / 100;
-        canvas.toBlob(function (blob) {
-          resultBlob = blob;
-          outExt = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
-          var saved = currentFile.size > 0 ? Math.max(0, Math.round((1 - blob.size / currentFile.size) * 100)) : 0;
-          resultSub.textContent = fmtBytes(currentFile.size) + ' → ' + fmtBytes(blob.size) + (saved > 0 ? ' (' + saved + '% smaller)' : '');
-          previewImg.src = URL.createObjectURL(blob);
-          resultBox.classList.add('show');
-          compressBtn.disabled = false;
-        }, mime, mime === 'image/png' ? undefined : q);
+
+        if (modeSelect.value === 'targetsize' && mime !== 'image/png') {
+          var targetBytes = (parseFloat(targetKbInput.value) || 50) * 1024;
+          var lo = 0.05, hi = 0.95, best = null;
+          for (var i = 0; i < 8; i++) {
+            var mid = (lo + hi) / 2;
+            var b = await blobAt(canvas, mime, mid);
+            if (!best || Math.abs(b.size - targetBytes) < Math.abs(best.size - targetBytes)) best = b;
+            if (b.size > targetBytes) hi = mid; else lo = mid;
+          }
+          finishResult(best, mime);
+        } else {
+          var q = parseInt(qualityInput.value) / 100;
+          var blob = await blobAt(canvas, mime, q);
+          finishResult(blob, mime);
+        }
       };
       img.src = e.target.result;
     };

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passport Photo Maker Online Free — ToolNest</title>
+<meta name="description" content="Create a standard-size passport or ID photo from any picture, free and in your browser.">
+<link rel="canonical" href="https://priyaborda.github.io/toolnest/tools/passport-photo-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Passport Photo Maker Online Free — ToolNest">
+<meta property="og:description" content="Create a standard-size passport or ID photo from any picture, free and in your browser.">
+<meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/passport-photo-maker.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Passport Photo Maker Online Free — ToolNest">
+<meta name="twitter:description" content="Create a standard-size passport or ID photo from any picture, free and in your browser.">
+<meta name="theme-color" content="#1c4b34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Which passport photo size should I choose?","acceptedAnswer":{"@type":"Answer","text":"Pick the preset matching your country's requirement: 2x2 in for the US, 51x51 mm for India, or 35x45 mm for the UK/EU. Check your specific application's instructions if unsure."}},
+    {"@type":"Question","name":"Does this guarantee my photo will be accepted?","acceptedAnswer":{"@type":"Answer","text":"This tool handles sizing and cropping only. You're still responsible for meeting background, lighting and expression requirements set by your passport authority."}},
+    {"@type":"Question","name":"What if my photo isn't the right aspect ratio?","acceptedAnswer":{"@type":"Answer","text":"The tool automatically center-crops your photo to match the target aspect ratio before resizing, so you may want to start with a photo that's already roughly centered on your face."}},
+    {"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is processed locally in your browser using Canvas — nothing is uploaded."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="../pages/pdf-tools.html" class="nav-trigger">PDF Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/merge-pdf.html">Merge PDF</a>
+            <a href="../tools/split-pdf.html">Split PDF</a>
+            <a href="../tools/compress-pdf.html">Compress PDF</a>
+            <a href="../tools/pdf-to-jpg.html">PDF to JPG</a>
+            <a href="../tools/jpg-to-pdf.html">JPG to PDF</a>
+            <a href="../tools/pdf-to-png.html">PDF to PNG</a>
+            <a href="../tools/png-to-pdf.html">PNG to PDF</a>
+            <a href="../tools/scan-to-pdf.html">Scan to PDF</a>
+            <a href="../tools/rotate-pdf.html">Rotate PDF</a>
+            <a href="../tools/word-to-pdf.html">Word to PDF</a>
+            <a href="../tools/pdf-to-word.html">PDF to Word</a>
+            <a href="../tools/unlock-pdf.html">Unlock PDF</a>
+            <a href="../tools/watermark-pdf.html">Watermark PDF</a>
+            <a href="../tools/sign-pdf.html">Sign PDF</a>
+            <a href="../tools/organize-pdf.html">Organize PDF</a>
+            <a href="../tools/delete-pdf-pages.html">Delete PDF Pages</a>
+            <a href="../tools/page-numbers.html">Page Numbers</a>
+            <a href="../tools/crop-pdf.html">Crop PDF</a>
+            <a href="../tools/html-to-pdf.html">HTML to PDF</a>
+            <a href="../tools/pdf-to-powerpoint.html">PDF to PowerPoint</a>
+            <a href="../tools/excel-to-pdf.html">Excel to PDF</a>
+            <a href="../tools/compare-pdf.html">Compare PDF</a>
+          </div>
+          <a href="../pages/pdf-tools.html" class="mega-viewall">View all PDF tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/image-tools.html" class="nav-trigger">Image Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/compress-image.html">Compress Image</a>
+            <a href="../tools/convert-image.html">Convert Image</a>
+            <a href="../tools/resize-image.html">Resize Image</a>
+            <a href="../tools/remove-background.html">Remove Background</a>
+            <a href="../tools/crop-image.html">Crop Image</a>
+            <a href="../tools/upscale-image.html">Upscale Image</a>
+            <a href="../tools/rotate-flip-image.html">Rotate &amp; Flip Image</a>
+            <a href="../tools/heic-to-jpg.html">HEIC to JPG</a>
+            <a href="../tools/svg-to-png.html">SVG to PNG</a>
+            <a href="../tools/svg-to-jpg.html">SVG to JPG</a>
+            <a href="../tools/passport-photo-maker.html">Passport Photo Maker</a>
+            <a href="../tools/signature-resize.html">Signature Resize</a>
+            <a href="../tools/photo-signature-joiner.html">Photo &amp; Signature Joiner</a>
+          </div>
+          <a href="../pages/image-tools.html" class="mega-viewall">View all Image tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/other-tools.html" class="nav-trigger">Other Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/qr-generator.html">QR Code Generator</a>
+            <a href="../tools/password-generator.html">Password Generator</a>
+            <a href="../tools/word-counter.html">Word Counter</a>
+            <a href="../tools/unit-converter.html">Unit Converter</a>
+            <a href="../tools/barcode-generator.html">Barcode Generator</a>
+            <a href="../tools/case-converter.html">Case Converter</a>
+            <a href="../tools/image-to-base64.html">Image to Base64</a>
+            <a href="../tools/svg-to-css.html">SVG to CSS</a>
+          </div>
+          <a href="../pages/other-tools.html" class="mega-viewall">View all Other tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/calculators.html" class="nav-trigger">Calculators</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../calculators/bmi-calculator.html">BMI Calculator</a>
+            <a href="../calculators/age-calculator.html">Age Calculator</a>
+            <a href="../calculators/emi-calculator.html">EMI Calculator</a>
+            <a href="../calculators/percentage-calculator.html">Percentage Calculator</a>
+            <a href="../calculators/gst-calculator.html">GST Calculator</a>
+            <a href="../calculators/sip-calculator.html">SIP Calculator</a>
+          </div>
+          <a href="../pages/calculators.html" class="mega-viewall">View all Calculators &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/shipping-label.html" class="nav-trigger">Shipping Label</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/meesho-shipping-label-crop.html">Meesho</a>
+            <a href="../tools/flipkart-shipping-label-crop.html">Flipkart</a>
+            <a href="../tools/amazon-shipping-label-crop.html">Amazon</a>
+            <a href="../tools/myntra-shipping-label-crop.html">Myntra</a>
+            <a href="../tools/snapdeal-shipping-label-crop.html">Snapdeal</a>
+            <a href="../tools/jiomart-shipping-label-crop.html">JioMart</a>
+            <a href="../tools/citymall-shipping-label-crop.html">Citymall</a>
+            <a href="../tools/shiprocket-shipping-label-crop.html">Shiprocket</a>
+            <a href="../tools/shipping-label-crop.html">Any Label</a>
+          </div>
+          <a href="../pages/shipping-label.html" class="mega-viewall">View all Shipping Label &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/guides.html" class="nav-trigger">Guides</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../pages/guides.html">All Guides</a>
+          </div>
+          <a href="../pages/guides.html" class="mega-viewall">View all Guides &rarr;</a>
+        </div>
+      </div>
+    <a href="../pages/about.html">About</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<main class="container" id="main-content">
+  <div class="breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep">/</span><a href="../index.html#image-tools">Image Tools</a><span class="crumb-sep">/</span><span class="crumb-current">Passport Photo Maker</span></div>
+  <div class="tool-header">
+    <h1>🪪 Passport Photo Maker</h1>
+    <p>Crop and resize any photo to a standard passport or ID photo size.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon" aria-hidden="true">🙂</div>
+      <p><strong>Click to choose a photo</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="field-row mt-20">
+        <div class="field">
+          <label for="sizeSelect">Photo size</label>
+          <select id="sizeSelect">
+            <option value="us">US — 2 &times; 2 in (600 &times; 600 px)</option>
+            <option value="india">India / common Gov. forms — 51 &times; 51 mm (602 &times; 602 px)</option>
+            <option value="ukeu">UK / EU — 35 &times; 45 mm (413 &times; 531 px)</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="makeBtn">Create Passport Photo</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another</button>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon" aria-hidden="true">✅</div>
+      <h3 id="resultTitle">Ready!</h3>
+      <img id="previewImg" alt="Passport photo preview" style="max-width:220px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e3e7ee;">
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Photo</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Processing happens locally in your browser — nothing is uploaded.</p>
+  </div>
+
+  <section class="extra-section">
+    <h2>How to Use Passport Photo Maker</h2>
+    <ol class="steps-list">
+      <li><strong>Upload your photo</strong><span>Click the dropzone or drag and drop a clear, front-facing photo.</span></li>
+      <li><strong>Choose the required size</strong><span>Pick the preset matching your country's passport or ID photo requirement.</span></li>
+      <li><strong>Create and download</strong><span>Click "Create Passport Photo" — the tool center-crops and resizes to the exact size, then you can download it.</span></li>
+    </ol>
+  </section>
+
+  <section class="extra-section">
+    <h2>About Passport Photo Maker</h2>
+    <p>Passport Photo Maker center-crops and resizes any photo to a standard passport or ID photo size — 2x2 inches for the US, 51x51mm for many Indian government forms, or 35x45mm for the UK and EU. It handles sizing only; you're still responsible for a plain background, good lighting and a neutral expression per your passport authority's rules. For best results, start with a photo where your face is roughly centered. Everything runs locally in your browser.</p>
+  </section>
+
+  <section class="extra-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Which passport photo size should I choose?</button>
+      <div class="faq-a"><p>Pick the preset matching your country's requirement: 2x2 in for the US, 51x51 mm for India, or 35x45 mm for the UK/EU. Check your specific application's instructions if unsure.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Does this guarantee my photo will be accepted?</button>
+      <div class="faq-a"><p>This tool handles sizing and cropping only. You're still responsible for meeting background, lighting and expression requirements set by your passport authority.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">What if my photo isn't the right aspect ratio?</button>
+      <div class="faq-a"><p>The tool automatically center-crops your photo to match the target aspect ratio before resizing, so you may want to start with a photo that's already roughly centered on your face.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Is my photo uploaded anywhere?</button>
+      <div class="faq-a"><p>No. Everything is processed locally in your browser using Canvas — nothing is uploaded.</p></div>
+    </div>
+  </section>
+
+  <section class="extra-section">
+    <h2>Related Tools</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="../tools/crop-image.html"><div class="tool-icon" aria-hidden="true">✂️</div><h3>Crop Image</h3><p>Crop photos to the perfect frame.</p></a>
+      <a class="tool-card" href="../tools/photo-signature-joiner.html"><div class="tool-icon" aria-hidden="true">🖇️</div><h3>Photo &amp; Signature Joiner</h3><p>Combine a photo and signature into one image.</p></a>
+      <a class="tool-card" href="../tools/signature-resize.html"><div class="tool-icon" aria-hidden="true">✍️</div><h3>Signature Resize</h3><p>Resize a signature to standard form sizes.</p></a>
+      <a class="tool-card" href="../tools/remove-background.html"><div class="tool-icon" aria-hidden="true">🪄</div><h3>Remove Background</h3><p>Erase the background from any photo with AI.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;"><span class="logo-mark">TN</span>Tool<span>Nest</span></div>
+        <p style="font-size:13.5px;max-width:280px;">Free online PDF, image &amp; calculator tools. Everything runs locally in your browser &mdash; your files are never uploaded to any server.</p>
+      </div>
+      <div class="footer-pdf-col">
+        <h4>PDF Tools</h4>
+        <ul class="footer-pdf-list">
+          <li><a href="../tools/merge-pdf.html">Merge PDF</a></li>
+          <li><a href="../tools/split-pdf.html">Split PDF</a></li>
+          <li><a href="../tools/compress-pdf.html">Compress PDF</a></li>
+          <li><a href="../tools/pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="../tools/jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="../tools/pdf-to-png.html">PDF to PNG</a></li>
+          <li><a href="../tools/png-to-pdf.html">PNG to PDF</a></li>
+          <li><a href="../tools/scan-to-pdf.html">Scan to PDF</a></li>
+          <li><a href="../tools/rotate-pdf.html">Rotate PDF</a></li>
+          <li><a href="../tools/word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="../tools/pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="../tools/unlock-pdf.html">Unlock PDF</a></li>
+          <li><a href="../tools/watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="../tools/sign-pdf.html">Sign PDF</a></li>
+          <li><a href="../tools/organize-pdf.html">Organize PDF</a></li>
+          <li><a href="../tools/delete-pdf-pages.html">Delete PDF Pages</a></li>
+          <li><a href="../tools/page-numbers.html">Page Numbers</a></li>
+          <li><a href="../tools/crop-pdf.html">Crop PDF</a></li>
+          <li><a href="../tools/html-to-pdf.html">HTML to PDF</a></li>
+          <li><a href="../tools/pdf-to-powerpoint.html">PDF to PowerPoint</a></li>
+          <li><a href="../tools/excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="../tools/compare-pdf.html">Compare PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="../tools/compress-image.html">Compress Image</a></li>
+          <li><a href="../tools/convert-image.html">Convert Image</a></li>
+          <li><a href="../tools/resize-image.html">Resize Image</a></li>
+          <li><a href="../tools/remove-background.html">Remove Background</a></li>
+          <li><a href="../tools/crop-image.html">Crop Image</a></li>
+          <li><a href="../tools/upscale-image.html">Upscale Image</a></li>
+          <li><a href="../tools/rotate-flip-image.html">Rotate &amp; Flip Image</a></li>
+          <li><a href="../tools/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="../tools/svg-to-png.html">SVG to PNG</a></li>
+          <li><a href="../tools/svg-to-jpg.html">SVG to JPG</a></li>
+          <li><a href="../tools/passport-photo-maker.html">Passport Photo Maker</a></li>
+          <li><a href="../tools/signature-resize.html">Signature Resize</a></li>
+          <li><a href="../tools/photo-signature-joiner.html">Photo &amp; Signature Joiner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Other Tools</h4>
+        <ul>
+          <li><a href="../tools/qr-generator.html">QR Code Generator</a></li>
+          <li><a href="../tools/password-generator.html">Password Generator</a></li>
+          <li><a href="../tools/word-counter.html">Word Counter</a></li>
+          <li><a href="../tools/unit-converter.html">Unit Converter</a></li>
+          <li><a href="../tools/barcode-generator.html">Barcode Generator</a></li>
+          <li><a href="../tools/case-converter.html">Case Converter</a></li>
+          <li><a href="../tools/image-to-base64.html">Image to Base64</a></li>
+          <li><a href="../tools/svg-to-css.html">SVG to CSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="../calculators/bmi-calculator.html">BMI Calculator</a></li>
+          <li><a href="../calculators/age-calculator.html">Age Calculator</a></li>
+          <li><a href="../calculators/emi-calculator.html">EMI Calculator</a></li>
+          <li><a href="../calculators/percentage-calculator.html">Percentage Calculator</a></li>
+          <li><a href="../calculators/gst-calculator.html">GST Calculator</a></li>
+          <li><a href="../calculators/sip-calculator.html">SIP Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/faq.html">FAQ</a>
+        <a href="../pages/contact.html">Contact</a>
+        <a href="../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../pages/terms-of-service.html">Terms of Service</a>
+      </div>
+      &copy; <span class="footer-year"></span> ToolNest. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var sizeSelect = document.getElementById('sizeSelect');
+  var makeBtn = document.getElementById('makeBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var resultBox = document.getElementById('resultBox');
+  var resultTitle = document.getElementById('resultTitle');
+  var previewImg = document.getElementById('previewImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, loadedImg = null, resultBlob = null;
+
+  var SIZES = {
+    us: { w: 600, h: 600 },
+    india: { w: 602, h: 602 },
+    ukeu: { w: 413, h: 531 }
+  };
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Please select a JPG, PNG or WebP image.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">🙂 <span>' + f.name + '</span></div><small style="color:#5c6b7a;">' + fmtBytes(f.size) + '</small></div>';
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        loadedImg = img;
+        options.style.display = 'block';
+        resultBox.classList.remove('show');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(f);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; loadedImg = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  makeBtn.addEventListener('click', function () {
+    if (!loadedImg) return;
+    var target = SIZES[sizeSelect.value];
+    var targetRatio = target.w / target.h;
+    var srcRatio = loadedImg.width / loadedImg.height;
+
+    var cropW, cropH, cropX, cropY;
+    if (srcRatio > targetRatio) {
+      cropH = loadedImg.height;
+      cropW = cropH * targetRatio;
+      cropX = (loadedImg.width - cropW) / 2;
+      cropY = 0;
+    } else {
+      cropW = loadedImg.width;
+      cropH = cropW / targetRatio;
+      cropX = 0;
+      cropY = (loadedImg.height - cropH) / 2;
+    }
+
+    var canvas = document.createElement('canvas');
+    canvas.width = target.w;
+    canvas.height = target.h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, target.w, target.h);
+    ctx.drawImage(loadedImg, cropX, cropY, cropW, cropH, 0, 0, target.w, target.h);
+
+    canvas.toBlob(function (blob) {
+      resultBlob = blob;
+      resultTitle.textContent = 'Passport photo ready (' + target.w + ' × ' + target.h + ' px)!';
+      previewImg.src = URL.createObjectURL(blob);
+      resultBox.classList.add('show');
+    }, 'image/jpeg', 0.95);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, 'passport-photo.jpg');
+  });
+</script>
+</body>
+</html>
