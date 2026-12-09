@@ -951,49 +951,7 @@ html.nav-locked,body.nav-locked{overflow:hidden;height:100%;}
 }
 .footer-legal-links a:hover{color:var(--brass-light);}
 
-@media (min-width:761px){
-  .footer-grid{
-    display:flex;
-    flex-direction:column;
-    gap:22px;
-  }
-  .footer-grid>div{
-    border-right:none;
-    padding-right:0;
-  }
-  .footer-grid>div:first-child{
-    max-width:none;
-    padding-bottom:18px;
-    border-bottom:1px solid rgba(201,154,74,0.14);
-  }
-  .footer-grid h4{
-    font-family:'Fraunces',serif;
-    font-style:italic;
-    font-weight:500;
-    color:var(--brass-light);
-    font-size:14.5px;
-    text-transform:none;
-    letter-spacing:normal;
-    margin:0 0 10px;
-    padding-bottom:0;
-  }
-  .footer-grid h4::after{display:none;}
-  .footer-grid ul,
-  .footer-grid ul.footer-pdf-list{
-    display:flex;
-    flex-direction:row;
-    flex-wrap:wrap;
-    grid-template-columns:none;
-    row-gap:9px;
-    column-gap:0;
-  }
-  .footer-grid ul li{display:flex;align-items:center;}
-  .footer-grid ul li:not(:last-child)::after{
-    content:'\00b7';
-    color:rgba(201,154,74,0.35);
-    margin:0 10px;
-  }
-}
+.footer-grid ul .footer-viewall{color:var(--brass-light);}
 
 /* ===== Misc utility ===== */
 .text-center{text-align:center;}
