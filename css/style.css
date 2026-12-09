@@ -161,6 +161,14 @@ body{overflow-x:hidden;}
   border-radius:6px;
   box-shadow:0 24px 60px -16px rgba(15,36,25,0.35);
   padding:18px;
+}
+.mega-panel::before{
+  content:'';
+  position:absolute;
+  left:0;right:0;
+  top:-14px;
+  height:14px;
+  background:transparent;
   z-index:1200;
 }
 .nav-group:last-child .mega-panel{left:auto;right:0;}
