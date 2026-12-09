@@ -2,11 +2,36 @@
 document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.main-nav');
+  var backdrop = null;
+  function getBackdrop() {
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'nav-backdrop';
+      backdrop.addEventListener('click', closeNav);
+      document.body.appendChild(backdrop);
+    }
+    return backdrop;
+  }
+  function openNav() {
+    nav.classList.add('open');
+    toggle.classList.add('active');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.innerHTML = '&times;';
+    getBackdrop().classList.add('show');
+    document.body.classList.add('nav-locked');
+  }
+  function closeNav() {
+    nav.classList.remove('open');
+    toggle.classList.remove('active');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '&#9776;';
+    if (backdrop) backdrop.classList.remove('show');
+    document.body.classList.remove('nav-locked');
+  }
   if (toggle && nav) {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', function () {
-      var isOpen = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (nav.classList.contains('open')) closeNav(); else openNav();
     });
   }
 
@@ -49,6 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var t = g.querySelector('.nav-trigger');
         if (t) t.setAttribute('aria-expanded', 'false');
       });
+      if (nav && nav.classList.contains('open')) closeNav();
     }
   });
 
