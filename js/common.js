@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.setAttribute('aria-expanded', 'true');
     toggle.innerHTML = '&times;';
     getBackdrop().classList.add('show');
+    document.documentElement.classList.add('nav-locked');
     document.body.classList.add('nav-locked');
   }
   function closeNav() {
@@ -26,6 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.innerHTML = '&#9776;';
     if (backdrop) backdrop.classList.remove('show');
+    document.documentElement.classList.remove('nav-locked');
     document.body.classList.remove('nav-locked');
   }
   if (toggle && nav) {
