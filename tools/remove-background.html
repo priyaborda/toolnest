@@ -11,12 +11,27 @@
 <meta property="og:description" content="Automatically remove the background from any photo using AI, free and in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/remove-background.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Remove Background from Image Online Free — ToolNest">
+<meta name="twitter:description" content="Automatically remove the background from any photo using AI, free and in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Why does the first use take longer?","acceptedAnswer":{"@type":"Answer","text":"The tool needs to download the AI model (a few megabytes) the first time you use it. After that, the model is cached and later runs are much faster."}},
+    {"@type":"Question","name":"Do I need an internet connection?","acceptedAnswer":{"@type":"Answer","text":"Only once, to download the AI model. After that initial download, the actual background removal runs offline in your browser."}},
+    {"@type":"Question","name":"Does it work on any photo?","acceptedAnswer":{"@type":"Answer","text":"It works best on photos with a clear main subject, like people, products or animals. Busy or low-contrast backgrounds may give less precise edges."}},
+    {"@type":"Question","name":"Is my photo uploaded for processing?","acceptedAnswer":{"@type":"Answer","text":"No. Aside from the one-time AI model download, your actual photo is processed entirely on your device and is never uploaded."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -147,8 +162,8 @@
       <div class="ok-icon" aria-hidden="true">✅</div>
       <h3>Background removed!</h3>
       <div class="preview-compare">
-        <div class="preview-box"><img id="origImg"><div class="cap">Original</div></div>
-        <div class="preview-box"><img id="resultImg"><div class="cap">Result (transparent PNG)</div></div>
+        <div class="preview-box"><img id="origImg" alt="Original uploaded image"><div class="cap">Original</div></div>
+        <div class="preview-box"><img id="resultImg" alt="Image with background removed"><div class="cap">Result (transparent PNG)</div></div>
       </div>
       <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download PNG</button>
     </div>

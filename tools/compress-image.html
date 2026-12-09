@@ -11,11 +11,26 @@
 <meta property="og:description" content="Reduce JPG, PNG or WebP image file size for free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/compress-image.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compress Image Online Free — ToolNest">
+<meta name="twitter:description" content="Reduce JPG, PNG or WebP image file size for free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Will compressing reduce image quality?","acceptedAnswer":{"@type":"Answer","text":"Some quality loss is normal with JPEG/WebP compression, but at 70-85% quality it's usually invisible to the eye while cutting file size significantly. PNG compression is lossless, so quality stays identical."}},
+    {"@type":"Question","name":"What's the best format for small file size?","acceptedAnswer":{"@type":"Answer","text":"WebP typically gives the smallest files at a given quality level, followed by JPEG. PNG is best for graphics with sharp edges or transparency but produces larger files for photos."}},
+    {"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"No hard limit is enforced — the tool processes the image using your browser's memory, so very large images (tens of megapixels) may take a moment longer on older devices."}},
+    {"@type":"Question","name":"Are my images uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens entirely in your browser using JavaScript — your image file never leaves your device."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -157,7 +172,7 @@
       <div class="ok-icon" aria-hidden="true">✅</div>
       <h3>Compressed!</h3>
       <p id="resultSub" style="color:#5c6b7a;font-size:14px;"></p>
-      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e3e7ee;">
+      <img id="previewImg" alt="Processed result preview" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e3e7ee;">
       <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Image</button>
     </div>
 

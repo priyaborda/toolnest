@@ -11,11 +11,26 @@
 <meta property="og:description" content="Calculate your exact age in years, months and days from your date of birth, for free.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/calculators/age-calculator.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Age Calculator Online Free — ToolNest">
+<meta name="twitter:description" content="Calculate your exact age in years, months and days from your date of birth, for free.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does this calculator account for leap years?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses native JavaScript date objects, which correctly handle leap years and varying month lengths when computing years, months and days."}},
+    {"@type":"Question","name":"Can I calculate my age on a future date, like a wedding or graduation?","acceptedAnswer":{"@type":"Answer","text":"Yes — set the \"Calculate age as of\" field to any future date, and the tool will show what your age will be on that day."}},
+    {"@type":"Question","name":"Is my date of birth stored or sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is calculated locally in your browser using JavaScript. Your date of birth never leaves your device."}},
+    {"@type":"Question","name":"Why does the day count change depending on the month?","acceptedAnswer":{"@type":"Answer","text":"Months have different numbers of days, so when counting exact days and months between two dates, the calculator borrows days from the previous month where needed — the same way you'd count by hand."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

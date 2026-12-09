@@ -11,6 +11,9 @@
 <meta property="og:description" content="Crop margins or trim a PDF's page area for free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/crop-pdf.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crop PDF Online Free — ToolNest">
+<meta name="twitter:description" content="Crop margins or trim a PDF's page area for free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -25,6 +28,18 @@
   .stage-wrap{text-align:center;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does cropping permanently delete the cropped-out content?","acceptedAnswer":{"@type":"Answer","text":"No, cropping adjusts the visible page boundary (the crop box) rather than deleting content outside it, which is standard PDF behavior — though most viewers will only show what's inside the crop box."}},
+    {"@type":"Question","name":"Can I crop each page differently?","acceptedAnswer":{"@type":"Answer","text":"Not in this tool — the crop area you draw on the first page is applied to all pages equally, which keeps the layout consistent."}},
+    {"@type":"Question","name":"What if my pages are different sizes?","acceptedAnswer":{"@type":"Answer","text":"The crop is applied proportionally based on where you drew the box relative to the first page, so results on differently-sized pages may vary slightly."}},
+    {"@type":"Question","name":"Is my document uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Rendering and cropping both happen locally in your browser using JavaScript — your file never leaves your device."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

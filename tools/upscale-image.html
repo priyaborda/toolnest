@@ -11,11 +11,26 @@
 <meta property="og:description" content="Enlarge your image 2x or 4x with sharpening, free and in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/upscale-image.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Upscale Image Online Free — ToolNest">
+<meta name="twitter:description" content="Enlarge your image 2x or 4x with sharpening, free and in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does this add real detail like AI upscalers do?","acceptedAnswer":{"@type":"Answer","text":"No — it uses smooth interpolation and sharpening rather than an AI super-resolution model, so it enlarges existing detail cleanly but doesn't invent new detail."}},
+    {"@type":"Question","name":"Should I use 2x or 4x?","acceptedAnswer":{"@type":"Answer","text":"2x usually gives the cleanest results. 4x enlarges more but can look softer, especially on already low-resolution source images."}},
+    {"@type":"Question","name":"What does the sharpening setting do?","acceptedAnswer":{"@type":"Answer","text":"It applies an edge-enhancement filter after enlarging to counteract the softness that scaling up naturally introduces. \"Strong\" sharpens more aggressively; \"None\" skips this step."}},
+    {"@type":"Question","name":"Is my image uploaded during upscaling?","acceptedAnswer":{"@type":"Answer","text":"No. All processing happens locally in your browser using the Canvas API — your file stays on your device."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -165,7 +180,7 @@
       <div class="ok-icon" aria-hidden="true">✅</div>
       <h3>Upscaled!</h3>
       <div id="resultInfo" style="color:#6b6a5c;font-size:14px;margin-bottom:10px;"></div>
-      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
+      <img id="previewImg" alt="Upscaled result preview" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
       <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Upscaled Image</button>
     </div>
 

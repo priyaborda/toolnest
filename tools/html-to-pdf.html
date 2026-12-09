@@ -11,6 +11,9 @@
 <meta property="og:description" content="Convert HTML content or a webpage snippet into a PDF, free and in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/html-to-pdf.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HTML to PDF Online Free — ToolNest">
+<meta name="twitter:description" content="Convert HTML content or a webpage snippet into a PDF, free and in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -21,6 +24,18 @@
   #renderPreview{background:#fff;border:1px solid var(--border);border-radius:4px;padding:30px;max-height:400px;overflow-y:auto;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I use CSS styling in my HTML?","acceptedAnswer":{"@type":"Answer","text":"Inline styles and basic HTML formatting work fine. External stylesheets and `&lt;style&gt;`-linked resources are stripped out for security, so keep your styling inline."}},
+    {"@type":"Question","name":"Will JavaScript in my HTML run?","acceptedAnswer":{"@type":"Answer","text":"No, `&lt;script&gt;` tags and inline event handlers are removed before rendering, so any embedded scripts will not execute."}},
+    {"@type":"Question","name":"Is the PDF text selectable, or is it an image?","acceptedAnswer":{"@type":"Answer","text":"The content is rendered as a high-resolution image and placed into the PDF, so the text will not be selectable or searchable in the output."}},
+    {"@type":"Question","name":"Is my pasted content uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Rendering and PDF generation both happen locally in your browser — nothing you paste is sent to a server."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

@@ -11,6 +11,9 @@
 <meta property="og:description" content="Convert any image to a Base64 string or data URI instantly, free in your browser — no upload required.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/image-to-base64.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image to Base64 Converter Online Free — ToolNest">
+<meta name="twitter:description" content="Convert any image to a Base64 string or data URI instantly, free in your browser — no upload required.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -27,6 +30,18 @@
   .b64-meta strong{color:var(--text);}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What format is the output?","acceptedAnswer":{"@type":"Answer","text":"The output is a full data URI, e.g. <code>data:image/png;base64,iVBORw0KG...</code> — ready to paste directly as an image source or CSS background value."}},
+    {"@type":"Question","name":"Does Base64 encoding increase file size?","acceptedAnswer":{"@type":"Answer","text":"Yes, Base64 text is roughly 33% larger than the original binary file. It's best suited for small images like icons or logos rather than large photos."}},
+    {"@type":"Question","name":"Is my image uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion uses your browser's built-in FileReader API entirely on your device — your image never leaves your computer."}},
+    {"@type":"Question","name":"What image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Any image type your browser can read, including JPG, PNG, WebP, GIF and SVG."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

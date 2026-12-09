@@ -11,6 +11,9 @@
 <meta property="og:description" content="Count words, characters, sentences and reading time for free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/word-counter.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Word Counter Online Free — ToolNest">
+<meta name="twitter:description" content="Count words, characters, sentences and reading time for free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -27,6 +30,18 @@
   .stat .lbl{font-size:12px;color:var(--muted);margin-top:4px;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How is reading time calculated?","acceptedAnswer":{"@type":"Answer","text":"Reading time is estimated using an average adult reading speed of about 200 words per minute, rounded up to the nearest minute."}},
+    {"@type":"Question","name":"Does it count characters with or without spaces?","acceptedAnswer":{"@type":"Answer","text":"Both — the tool shows total characters (including spaces) and a separate count excluding spaces, so you can match whichever limit your platform uses."}},
+    {"@type":"Question","name":"Is my text saved anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. All counting happens locally in your browser using JavaScript — your text is never sent to a server or stored once you leave the page."}},
+    {"@type":"Question","name":"How are sentences and paragraphs counted?","acceptedAnswer":{"@type":"Answer","text":"Sentences are counted by splitting on punctuation marks like periods, question marks and exclamation points. Paragraphs are counted as blocks of text separated by line breaks."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

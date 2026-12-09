@@ -8,10 +8,75 @@
   <url>
     <loc>https://priyaborda.github.io/toolnest/coming-soon.html</loc>
     <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/about.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/calculators.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/contact.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/faq.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/image-tools.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/other-tools.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/pdf-tools.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/privacy-policy.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/shipping-label.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/pages/terms-of-service.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/amazon-shipping-label-crop.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://priyaborda.github.io/toolnest/tools/barcode-generator.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/case-converter.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/citymall-shipping-label-crop.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
@@ -51,7 +116,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/flipkart-shipping-label-crop.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://priyaborda.github.io/toolnest/tools/html-to-pdf.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/image-to-base64.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/jiomart-shipping-label-crop.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
@@ -61,7 +141,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/meesho-shipping-label-crop.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://priyaborda.github.io/toolnest/tools/merge-pdf.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/myntra-shipping-label-crop.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
@@ -116,12 +206,32 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/shipping-label-crop.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/shiprocket-shipping-label-crop.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://priyaborda.github.io/toolnest/tools/sign-pdf.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/snapdeal-shipping-label-crop.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://priyaborda.github.io/toolnest/tools/split-pdf.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://priyaborda.github.io/toolnest/tools/svg-to-css.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>

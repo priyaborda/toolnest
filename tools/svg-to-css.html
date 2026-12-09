@@ -11,6 +11,9 @@
 <meta property="og:description" content="Convert SVG code into a ready-to-use CSS background-image snippet, free in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/svg-to-css.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SVG to CSS Converter Online Free — ToolNest">
+<meta name="twitter:description" content="Convert SVG code into a ready-to-use CSS background-image snippet, free in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -26,6 +29,18 @@
   #svgPreview svg, #svgPreview img{max-width:50px;max-height:50px;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Why URL-encode instead of Base64?","acceptedAnswer":{"@type":"Answer","text":"URL-encoded SVG data URIs are typically smaller and more readable in a stylesheet than Base64-encoded ones, since SVG is already text-based XML."}},
+    {"@type":"Question","name":"Can I use this for complex, multi-color SVGs?","acceptedAnswer":{"@type":"Answer","text":"Yes — any valid SVG markup works, including multiple paths, gradients and colors. Very large or complex SVGs will simply produce a longer CSS value."}},
+    {"@type":"Question","name":"Can I change the icon's color with CSS afterwards?","acceptedAnswer":{"@type":"Answer","text":"Not directly — colors baked into the SVG markup stay fixed in the data URI. To change color via CSS, you'd need a separate technique like masking or an inline <code>&lt;svg&gt;</code> element."}},
+    {"@type":"Question","name":"Is my SVG uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The encoding happens locally in your browser using JavaScript — nothing is sent to a server."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

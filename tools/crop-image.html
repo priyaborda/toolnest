@@ -11,6 +11,9 @@
 <meta property="og:description" content="Crop any image to the perfect frame, free and in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/crop-image.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crop Image Online Free — ToolNest">
+<meta name="twitter:description" content="Crop any image to the perfect frame, free and in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -28,6 +31,18 @@
   .stage-wrap{text-align:center;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Can I crop to an exact aspect ratio?","acceptedAnswer":{"@type":"Answer","text":"You draw the crop box freely by dragging, so you can approximate common ratios like square or widescreen by eye. There's currently no fixed-ratio snapping."}},
+    {"@type":"Question","name":"Can I move the crop box after drawing it?","acceptedAnswer":{"@type":"Answer","text":"Yes — click and drag inside the selection box to reposition it before clicking \"Crop Image\"."}},
+    {"@type":"Question","name":"What happens to image quality after cropping?","acceptedAnswer":{"@type":"Answer","text":"Cropping only removes pixels outside your selection — the remaining pixels keep their original resolution and quality."}},
+    {"@type":"Question","name":"Is my image uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Cropping is performed locally using your browser's Canvas API — nothing is sent to a server."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -144,7 +159,7 @@
 
     <div class="stage-wrap" id="stageWrap" style="display:none;">
       <div id="cropStage">
-        <img id="cropImg">
+        <img id="cropImg" alt="Image being cropped">
         <div id="selection"></div>
       </div>
       <p class="note" style="display:inline-block;">Drag on the image to draw a crop box, then drag it to reposition.</p>
@@ -157,7 +172,7 @@
     <div class="result-box" id="resultBox">
       <div class="ok-icon" aria-hidden="true">✅</div>
       <h3>Cropped!</h3>
-      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
+      <img id="previewImg" alt="Cropped result preview" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
       <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Cropped Image</button>
     </div>
 

@@ -11,11 +11,26 @@
 <meta property="og:description" content="Convert images between JPG, PNG and WebP for free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/convert-image.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Convert Image Online Free — ToolNest">
+<meta name="twitter:description" content="Convert images between JPG, PNG and WebP for free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Will converting to JPEG lose transparency?","acceptedAnswer":{"@type":"Answer","text":"Yes — JPEG doesn't support transparency, so any transparent areas are filled with white. Use PNG or WebP if you need to keep transparency."}},
+    {"@type":"Question","name":"Which format should I choose?","acceptedAnswer":{"@type":"Answer","text":"Use JPEG for photos where small file size matters, PNG for graphics, logos or screenshots with transparency, and WebP when you want both small size and transparency support."}},
+    {"@type":"Question","name":"Does converting reduce image quality?","acceptedAnswer":{"@type":"Answer","text":"Converting to PNG is lossless. Converting to JPEG or WebP uses a high default quality setting, so quality loss is minimal and usually unnoticeable."}},
+    {"@type":"Question","name":"Is my image uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion happens locally using your browser's Canvas API — your file never leaves your device."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -152,7 +167,7 @@
     <div class="result-box" id="resultBox">
       <div class="ok-icon" aria-hidden="true">✅</div>
       <h3>Converted!</h3>
-      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e3e7ee;">
+      <img id="previewImg" alt="Processed result preview" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e3e7ee;">
       <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Image</button>
     </div>
 

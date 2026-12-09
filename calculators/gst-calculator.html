@@ -11,11 +11,26 @@
 <meta property="og:description" content="Add or remove GST / VAT from any amount for free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/calculators/gst-calculator.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GST Calculator Online Free — ToolNest">
+<meta name="twitter:description" content="Add or remove GST / VAT from any amount for free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What's the difference between \"Add GST\" and \"Remove GST\"?","acceptedAnswer":{"@type":"Answer","text":"\"Add GST\" treats your entered amount as the tax-exclusive base and calculates the tax-inclusive total. \"Remove GST\" treats your entered amount as the tax-inclusive total and works backward to find the tax-exclusive base."}},
+    {"@type":"Question","name":"Can I use this for VAT or other sales taxes, not just GST?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculation is a generic percentage-based tax calculation, so it works for GST, VAT, or any other flat-rate sales tax — just enter the correct rate."}},
+    {"@type":"Question","name":"Why isn't removing GST simply the total minus the GST rate percentage?","acceptedAnswer":{"@type":"Answer","text":"Because the GST rate applies to the base amount, not the total. Removing GST requires dividing the total by (1 + rate/100) to correctly isolate the original base, rather than subtracting the percentage directly from the total."}},
+    {"@type":"Question","name":"Is this calculator free to use for business invoices?","acceptedAnswer":{"@type":"Answer","text":"Yes, it's completely free with no limits. However, for official tax filing or invoicing, always double-check figures against your accounting software or a tax professional."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

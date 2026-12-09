@@ -11,6 +11,9 @@
 <meta property="og:description" content="Convert Excel spreadsheets (.xlsx) to PDF for free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/excel-to-pdf.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Excel to PDF Online Free — ToolNest">
+<meta name="twitter:description" content="Convert Excel spreadsheets (.xlsx) to PDF for free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -25,6 +28,18 @@
   .sheet-tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Will formulas and formatting be preserved?","acceptedAnswer":{"@type":"Answer","text":"Calculated values are shown as displayed in the sheet, along with basic cell formatting, but the resulting PDF is a static snapshot — formulas themselves are not preserved as formulas."}},
+    {"@type":"Question","name":"What happens with very wide sheets?","acceptedAnswer":{"@type":"Answer","text":"Wide sheets are automatically scaled down so the whole table fits on the page, which may make small text harder to read — consider splitting very wide tables for best results."}},
+    {"@type":"Question","name":"Can I convert password-protected Excel files?","acceptedAnswer":{"@type":"Answer","text":"Not currently — remove the password protection in Excel first, then upload the file here."}},
+    {"@type":"Question","name":"Is my spreadsheet uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Reading, rendering and PDF generation all happen locally in your browser using JavaScript."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

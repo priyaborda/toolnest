@@ -11,6 +11,9 @@
 <meta property="og:description" content="Compare two PDF files and highlight text differences, free and in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/compare-pdf.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compare PDF Online Free — ToolNest">
+<meta name="twitter:description" content="Compare two PDF files and highlight text differences, free and in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -26,6 +29,18 @@
   .diff-line{display:block;padding:2px 6px;border-radius:2px;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does this compare images or just text?","acceptedAnswer":{"@type":"Answer","text":"This tool compares extracted text content only — it doesn't detect visual or image-based differences between the two PDFs."}},
+    {"@type":"Question","name":"Can it compare scanned PDFs?","acceptedAnswer":{"@type":"Answer","text":"Scanned PDFs without embedded text (just page images) won't have extractable text, so the comparison will come back empty — you'd need to OCR the document first."}},
+    {"@type":"Question","name":"Why does the order of my PDFs matter?","acceptedAnswer":{"@type":"Answer","text":"PDF A is treated as the \"original\" and PDF B as the \"revised\" version, so swapping them simply flips which changes are shown as removed versus added."}},
+    {"@type":"Question","name":"Are my documents uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Text extraction and comparison both happen locally in your browser — neither file is sent to a server."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>

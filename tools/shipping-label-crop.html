@@ -11,6 +11,9 @@
 <meta property="og:description" content="Crop shipping labels from Meesho, Flipkart, Amazon, Myntra, Snapdeal, JioMart, Citymall, Shiprocket and more — free, right in your browser.">
 <meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/shipping-label-crop.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shipping Label Crop Online Free — ToolNest">
+<meta name="twitter:description" content="Crop shipping labels from Meesho, Flipkart, Amazon, Myntra, Snapdeal, JioMart, Citymall, Shiprocket and more — free, right in your browser.">
+<meta name="theme-color" content="#1c4b34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -28,6 +31,18 @@
   .stage-wrap{text-align:center;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What do the platform buttons actually change?","acceptedAnswer":{"@type":"Answer","text":"Selecting a platform like Meesho, Flipkart or Amazon locks your crop box to the standard 4x6 inch (2:3) label ratio used by most Indian courier and marketplace shipping labels, so you don't have to eyeball the proportions. \"Any Label\" removes this lock for a completely free-form crop."}},
+    {"@type":"Question","name":"Can I crop labels from a full invoice screenshot?","acceptedAnswer":{"@type":"Answer","text":"Yes — upload the full screenshot or page image, then draw your crop box around just the label portion, ignoring the invoice details around it."}},
+    {"@type":"Question","name":"What image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG and WebP images. If your label is in a PDF, use the PDF to JPG tool first to convert it to an image."}},
+    {"@type":"Question","name":"Is my order screenshot uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Cropping is performed locally using your browser's Canvas API — nothing is sent to a server."}}
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -144,7 +159,7 @@
 
     <div class="stage-wrap" id="stageWrap" style="display:none;">
       <div id="cropStage">
-        <img id="cropImg">
+        <img id="cropImg" alt="Image being cropped">
         <div id="selection"></div>
       </div>
       <p class="note" style="display:inline-block;">Drag on the image to draw a crop box, then drag it to reposition.</p>
@@ -157,7 +172,7 @@
     <div class="result-box" id="resultBox">
       <div class="ok-icon" aria-hidden="true">✅</div>
       <h3>Cropped!</h3>
-      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
+      <img id="previewImg" alt="Cropped result preview" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
       <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Label</button>
     </div>
 

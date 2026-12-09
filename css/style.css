@@ -3,7 +3,7 @@
   --ink-2:#163626;
   --forest:#1c4b34;
   --forest-light:#2d6a47;
-  --brass:#a9792f;
+  --brass:#86601f;
   --brass-light:#c99a4a;
   --brass-pale:#efdfc0;
   --cream:#faf7ef;
@@ -622,7 +622,7 @@ body{overflow-x:hidden;}
   background:linear-gradient(90deg,var(--brass),var(--brass-light));
 }
 .calc-result.show{display:block;}
-.calc-result .big{font-size:34px;font-weight:700;color:var(--brass-light);font-family:'Fraunces',serif;}
+.calc-result .big{font-size:34px;font-weight:700;color:var(--brass);font-family:'Fraunces',serif;}
 .calc-result .small{font-size:13px;color:#cfd9cf;margin-top:6px;}
 
 .note{
