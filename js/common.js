@@ -79,17 +79,25 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   var footerCols = Array.prototype.slice.call(document.querySelectorAll('.footer-grid > div'));
+  var footerHeadings = [];
   footerCols.forEach(function (col) {
     var heading = col.querySelector('h4');
     if (!heading) return;
+    footerHeadings.push({ col: col, heading: heading });
     heading.setAttribute('role', 'button');
     heading.setAttribute('tabindex', '0');
     heading.setAttribute('aria-expanded', 'false');
     function toggleCol() {
       if (window.innerWidth > 760) return;
       var willOpen = !col.classList.contains('footer-open');
-      col.classList.toggle('footer-open', willOpen);
-      heading.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      footerHeadings.forEach(function (entry) {
+        entry.col.classList.remove('footer-open');
+        entry.heading.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        col.classList.add('footer-open');
+        heading.setAttribute('aria-expanded', 'true');
+      }
     }
     heading.addEventListener('click', toggleCol);
     heading.addEventListener('keydown', function (e) {

@@ -58,7 +58,6 @@ img{max-width:100%;}
   .container{padding:0 20px;}
 }
 html{overflow-x:hidden;}
-body{overflow-x:hidden;}
 
 /* ===== Header ===== */
 .site-header{
@@ -202,48 +201,101 @@ body{overflow-x:hidden;}
     right:0;
     bottom:0;
     left:auto;
-    width:300px;
-    max-width:82vw;
+    width:320px;
+    max-width:84vw;
     background:var(--ink-2);
     flex-direction:column;
     align-items:stretch;
-    padding:88px 24px 28px;
-    gap:2px;
+    padding:86px 0 28px;
+    gap:0;
     display:flex;
     border-bottom:none;
-    border-left:1px solid rgba(201,154,74,0.25);
+    border-left:1px solid rgba(201,154,74,0.2);
     max-height:100vh;
     overflow-y:auto;
     transform:translateX(100%);
     visibility:hidden;
-    transition:transform .32s cubic-bezier(.4,0,.2,1), visibility 0s linear .32s;
-    box-shadow:-28px 0 60px -12px rgba(5,15,10,0.5);
+    transition:transform .35s cubic-bezier(.4,0,.2,1), visibility 0s linear .35s;
+    box-shadow:-32px 0 70px -14px rgba(3,10,7,0.6);
     z-index:1100;
   }
   .main-nav.open{
     transform:translateX(0);
     visibility:visible;
-    transition:transform .32s cubic-bezier(.4,0,.2,1);
+    transition:transform .35s cubic-bezier(.4,0,.2,1);
   }
-  .nav-toggle{display:flex;align-items:center;justify-content:center;position:relative;z-index:1101;}
-  .main-nav>a{padding:13px 4px;border-bottom:1px solid rgba(201,154,74,0.12);}
-  .nav-trigger{width:100%;justify-content:space-between;padding:13px 4px;border-bottom:1px solid rgba(201,154,74,0.12);}
-  .nav-group:last-child .nav-trigger{border-bottom:1px solid rgba(201,154,74,0.12);}
+  .main-nav::before{
+    content:'Menu';
+    position:absolute;
+    top:38px;
+    left:26px;
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    opacity:.8;
+  }
+  .nav-toggle{
+    display:flex;align-items:center;justify-content:center;
+    position:relative;z-index:1101;
+    border-radius:50%;
+    transition:background-color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .nav-toggle.active{border-color:rgba(201,154,74,0.7);background:rgba(201,154,74,0.1);}
+  .main-nav>a{padding:15px 26px;border-bottom:1px solid rgba(201,154,74,0.1);font-size:13px;letter-spacing:.06em;transition:background-color .2s ease,color .2s ease;}
+  .main-nav>a:hover{background:rgba(255,255,255,0.03);}
+  .nav-group{padding:0;}
+  .nav-trigger{
+    width:100%;justify-content:space-between;
+    padding:15px 26px;
+    border-bottom:1px solid rgba(201,154,74,0.1);
+    font-size:13px;letter-spacing:.06em;
+    transition:background-color .2s ease;
+  }
+  .nav-group.open .nav-trigger{background:rgba(255,255,255,0.025);}
+  .nav-trigger::after{transition:transform .25s ease;}
+  .nav-group.open .nav-trigger::after{transform:rotate(-135deg);margin-top:3px;}
   .mega-panel{
-    display:none;
+    display:block;
     position:static;
     transform:none;
     width:100%;
     box-shadow:none;
-    margin-top:2px;
-    margin-bottom:4px;
-    background:rgba(0,0,0,0.18);
-    border-color:rgba(201,154,74,0.2);
+    border:none;
+    border-radius:0;
+    background:transparent;
+    padding:0;
+    margin:0;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .4s ease, opacity .3s ease;
   }
-  .nav-group.open .mega-panel{display:block;}
-  .mega-panel-grid{grid-template-columns:1fr;}
-  .mega-panel a{color:#cfd9cf;}
-  .mega-panel a:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-group.open .mega-panel{
+    max-height:1400px;
+    opacity:1;
+    padding:6px 0 16px;
+  }
+  .mega-panel::before{display:none;}
+  .mega-panel-grid{grid-template-columns:1fr;gap:0;}
+  .mega-panel a{
+    padding:10px 26px 10px 34px;
+    border-left:2px solid rgba(201,154,74,0.12);
+    margin-left:26px;
+    font-size:12.5px;
+    color:#aab5a9;
+    border-radius:0;
+  }
+  .mega-panel a:hover{background:transparent;color:#fff;border-left-color:var(--brass-light);padding-left:36px;}
+  .mega-panel .mega-viewall{
+    margin:6px 26px 0 60px;
+    padding:10px 0 0;
+    border-top:1px solid rgba(201,154,74,0.12);
+    color:var(--brass-light);
+    font-size:11.5px;
+  }
 }
 .nav-backdrop{
   position:fixed;
