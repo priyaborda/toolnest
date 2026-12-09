@@ -119,14 +119,14 @@
         <a href="../pages/shipping-label.html" class="nav-trigger">Shipping Label</a>
         <div class="mega-panel">
           <div class="mega-panel-grid">
-            <a href="../tools/shipping-label-crop.html?platform=meesho">Meesho</a>
-            <a href="../tools/shipping-label-crop.html?platform=flipkart">Flipkart</a>
-            <a href="../tools/shipping-label-crop.html?platform=amazon">Amazon</a>
-            <a href="../tools/shipping-label-crop.html?platform=myntra">Myntra</a>
-            <a href="../tools/shipping-label-crop.html?platform=snapdeal">Snapdeal</a>
-            <a href="../tools/shipping-label-crop.html?platform=jiomart">JioMart</a>
-            <a href="../tools/shipping-label-crop.html?platform=citymall">Citymall</a>
-            <a href="../tools/shipping-label-crop.html?platform=shiprocket">Shiprocket</a>
+            <a href="../tools/meesho-shipping-label-crop.html">Meesho</a>
+            <a href="../tools/flipkart-shipping-label-crop.html">Flipkart</a>
+            <a href="../tools/amazon-shipping-label-crop.html">Amazon</a>
+            <a href="../tools/myntra-shipping-label-crop.html">Myntra</a>
+            <a href="../tools/snapdeal-shipping-label-crop.html">Snapdeal</a>
+            <a href="../tools/jiomart-shipping-label-crop.html">JioMart</a>
+            <a href="../tools/citymall-shipping-label-crop.html">Citymall</a>
+            <a href="../tools/shiprocket-shipping-label-crop.html">Shiprocket</a>
             <a href="../tools/shipping-label-crop.html">Any Label</a>
           </div>
           <a href="../pages/shipping-label.html" class="mega-viewall">View all Shipping Label &rarr;</a>
@@ -152,18 +152,18 @@
       <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
     </div>
 
-    <div class="platform-grid" id="platformGrid">
-      <button type="button" class="platform-btn" data-platform="meesho" data-ratio="0.667">Meesho</button>
-      <button type="button" class="platform-btn" data-platform="flipkart" data-ratio="0.667">Flipkart</button>
-      <button type="button" class="platform-btn" data-platform="amazon" data-ratio="0.667">Amazon</button>
-      <button type="button" class="platform-btn" data-platform="myntra" data-ratio="0.667">Myntra</button>
-      <button type="button" class="platform-btn" data-platform="snapdeal" data-ratio="0.667">Snapdeal</button>
-      <button type="button" class="platform-btn" data-platform="jiomart" data-ratio="0.667">JioMart</button>
-      <button type="button" class="platform-btn" data-platform="citymall" data-ratio="0.667">Citymall</button>
-      <button type="button" class="platform-btn" data-platform="shiprocket" data-ratio="0.667">Shiprocket</button>
-      <button type="button" class="platform-btn active" data-platform="any-label" data-ratio="0">Any Label</button>
+    <div class="platform-grid">
+      <a class="platform-btn" href="meesho-shipping-label-crop.html">Meesho</a>
+      <a class="platform-btn" href="flipkart-shipping-label-crop.html">Flipkart</a>
+      <a class="platform-btn" href="amazon-shipping-label-crop.html">Amazon</a>
+      <a class="platform-btn" href="myntra-shipping-label-crop.html">Myntra</a>
+      <a class="platform-btn" href="snapdeal-shipping-label-crop.html">Snapdeal</a>
+      <a class="platform-btn" href="jiomart-shipping-label-crop.html">JioMart</a>
+      <a class="platform-btn" href="citymall-shipping-label-crop.html">Citymall</a>
+      <a class="platform-btn" href="shiprocket-shipping-label-crop.html">Shiprocket</a>
+      <span class="platform-btn active">Any Label</span>
     </div>
-    <p class="note" style="text-align:center;">Platform presets lock the crop box to the standard 4&times;6 label ratio — pick "Any Label" for a free-form crop.</p>
+    <p class="note" style="text-align:center;">This page is a free-form crop for any platform. Need the standard 4&times;6 ratio locked in? Pick your platform above.</p>
 
     <div class="stage-wrap" id="stageWrap" style="display:none;">
       <div id="cropStage">
@@ -325,31 +325,10 @@
   var resultBox = document.getElementById('resultBox');
   var previewImg = document.getElementById('previewImg');
   var downloadBtn = document.getElementById('downloadBtn');
-  var platformGrid = document.getElementById('platformGrid');
-  var platformButtons = Array.prototype.slice.call(platformGrid.querySelectorAll('.platform-btn'));
   var currentFile = null, resultBlob = null, naturalImg = null;
   var sel = null;
   var aspectRatio = 0;
   var activePlatform = 'Any Label';
-
-  function selectPlatform(btn) {
-    platformButtons.forEach(function (b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    aspectRatio = parseFloat(btn.getAttribute('data-ratio')) || 0;
-    activePlatform = btn.textContent;
-    sel = null;
-    selection.style.display = 'none';
-  }
-
-  platformButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () { selectPlatform(btn); });
-  });
-
-  var requestedPlatform = new URLSearchParams(window.location.search).get('platform');
-  if (requestedPlatform) {
-    var matchBtn = platformGrid.querySelector('[data-platform="' + requestedPlatform + '"]');
-    if (matchBtn) selectPlatform(matchBtn);
-  }
 
   dropzone.addEventListener('click', function () { fileInput.click(); });
   dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });

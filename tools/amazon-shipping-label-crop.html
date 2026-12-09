@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Shipping Label Crop Online Free - ToolNest</title>
+<meta name="description" content="Crop Amazon shipping labels to the standard 4x6 size, free and right in your browser. No upload, no signup.">
+<link rel="canonical" href="https://priyaborda.github.io/toolnest/tools/amazon-shipping-label-crop.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amazon Shipping Label Crop Online Free - ToolNest">
+<meta property="og:description" content="Crop Amazon shipping labels to the standard 4x6 size, free and right in your browser. No upload, no signup.">
+<meta property="og:url" content="https://priyaborda.github.io/toolnest/tools/amazon-shipping-label-crop.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  #cropStage{
+    position:relative;max-width:100%;margin:0 auto;user-select:none;
+    display:inline-block;line-height:0;
+  }
+  #cropImg{display:block;max-width:100%;height:auto;}
+  #selection{
+    position:absolute;border:2px dashed #a9792f;background:rgba(169,121,47,0.15);
+    cursor:move;display:none;
+  }
+  .stage-wrap{text-align:center;}
+  .platform-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:18px 0;
+  }
+  .platform-btn{
+    background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px 8px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);text-align:center;transition:.15s;
+    display:block;text-decoration:none;
+  }
+  a.platform-btn:hover{border-color:var(--gold);}
+  .platform-btn.active{background:var(--gold,#a9792f);border-color:var(--gold,#a9792f);color:#fff;cursor:default;}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <div class="nav-group">
+        <a href="../pages/pdf-tools.html" class="nav-trigger">PDF Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/merge-pdf.html">Merge PDF</a>
+            <a href="../tools/split-pdf.html">Split PDF</a>
+            <a href="../tools/compress-pdf.html">Compress PDF</a>
+            <a href="../tools/pdf-to-jpg.html">PDF to JPG</a>
+            <a href="../tools/jpg-to-pdf.html">JPG to PDF</a>
+            <a href="../tools/rotate-pdf.html">Rotate PDF</a>
+            <a href="../tools/word-to-pdf.html">Word to PDF</a>
+            <a href="../tools/pdf-to-word.html">PDF to Word</a>
+            <a href="../tools/unlock-pdf.html">Unlock PDF</a>
+            <a href="../tools/watermark-pdf.html">Watermark PDF</a>
+            <a href="../tools/sign-pdf.html">Sign PDF</a>
+            <a href="../tools/organize-pdf.html">Organize PDF</a>
+            <a href="../tools/page-numbers.html">Page Numbers</a>
+            <a href="../tools/crop-pdf.html">Crop PDF</a>
+            <a href="../tools/html-to-pdf.html">HTML to PDF</a>
+            <a href="../tools/pdf-to-powerpoint.html">PDF to PowerPoint</a>
+            <a href="../tools/excel-to-pdf.html">Excel to PDF</a>
+            <a href="../tools/compare-pdf.html">Compare PDF</a>
+          </div>
+          <a href="../pages/pdf-tools.html" class="mega-viewall">View all PDF tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/image-tools.html" class="nav-trigger">Image Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/compress-image.html">Compress Image</a>
+            <a href="../tools/convert-image.html">Convert Image</a>
+            <a href="../tools/resize-image.html">Resize Image</a>
+            <a href="../tools/remove-background.html">Remove Background</a>
+            <a href="../tools/crop-image.html">Crop Image</a>
+            <a href="../tools/upscale-image.html">Upscale Image</a>
+          </div>
+          <a href="../pages/image-tools.html" class="mega-viewall">View all Image tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/other-tools.html" class="nav-trigger">Other Tools</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/qr-generator.html">QR Code Generator</a>
+            <a href="../tools/password-generator.html">Password Generator</a>
+            <a href="../tools/word-counter.html">Word Counter</a>
+            <a href="../tools/unit-converter.html">Unit Converter</a>
+            <a href="../tools/barcode-generator.html">Barcode Generator</a>
+            <a href="../tools/case-converter.html">Case Converter</a>
+            <a href="../tools/image-to-base64.html">Image to Base64</a>
+            <a href="../tools/svg-to-css.html">SVG to CSS</a>
+            <a href="../tools/shipping-label-crop.html">Shipping Label Crop</a>
+          </div>
+          <a href="../pages/other-tools.html" class="mega-viewall">View all Other tools &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/calculators.html" class="nav-trigger">Calculators</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../calculators/bmi-calculator.html">BMI Calculator</a>
+            <a href="../calculators/age-calculator.html">Age Calculator</a>
+            <a href="../calculators/emi-calculator.html">EMI Calculator</a>
+            <a href="../calculators/percentage-calculator.html">Percentage Calculator</a>
+            <a href="../calculators/gst-calculator.html">GST Calculator</a>
+            <a href="../calculators/sip-calculator.html">SIP Calculator</a>
+          </div>
+          <a href="../pages/calculators.html" class="mega-viewall">View all Calculators &rarr;</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="../pages/shipping-label.html" class="nav-trigger">Shipping Label</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/meesho-shipping-label-crop.html">Meesho</a>
+            <a href="../tools/flipkart-shipping-label-crop.html">Flipkart</a>
+            <a href="../tools/amazon-shipping-label-crop.html">Amazon</a>
+            <a href="../tools/myntra-shipping-label-crop.html">Myntra</a>
+            <a href="../tools/snapdeal-shipping-label-crop.html">Snapdeal</a>
+            <a href="../tools/jiomart-shipping-label-crop.html">JioMart</a>
+            <a href="../tools/citymall-shipping-label-crop.html">Citymall</a>
+            <a href="../tools/shiprocket-shipping-label-crop.html">Shiprocket</a>
+            <a href="../tools/shipping-label-crop.html">Any Label</a>
+          </div>
+          <a href="../pages/shipping-label.html" class="mega-viewall">View all Shipping Label &rarr;</a>
+        </div>
+      </div>
+    <a href="../pages/about.html">About</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+<main class="container" id="main-content">
+  <div class="breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep">/</span><a href="../pages/shipping-label.html">Shipping Label</a><span class="crumb-sep">/</span><span class="crumb-current">Amazon</span></div>
+  <div class="tool-header">
+    <h1>&#127991;&#65039; Amazon Shipping Label Crop</h1>
+    <p>Upload your Amazon order screenshot and crop it to the standard 4&times;6 shipping label size &mdash; fast, free and completely private.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon" aria-hidden="true">&#127991;&#65039;</div>
+      <p><strong>Click to choose an image</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div class="platform-grid">
+      <a class="platform-btn" href="meesho-shipping-label-crop.html">Meesho</a>
+      <a class="platform-btn" href="flipkart-shipping-label-crop.html">Flipkart</a>
+      <span class="platform-btn active">Amazon</span>
+      <a class="platform-btn" href="myntra-shipping-label-crop.html">Myntra</a>
+      <a class="platform-btn" href="snapdeal-shipping-label-crop.html">Snapdeal</a>
+      <a class="platform-btn" href="jiomart-shipping-label-crop.html">JioMart</a>
+      <a class="platform-btn" href="citymall-shipping-label-crop.html">Citymall</a>
+      <a class="platform-btn" href="shiprocket-shipping-label-crop.html">Shiprocket</a>
+      <a class="platform-btn" href="shipping-label-crop.html">Any Label</a>
+    </div>
+    <p class="note" style="text-align:center;">This page is locked to the standard 4&times;6 label ratio for Amazon. Need a different platform or a free-form crop? Pick it above.</p>
+
+    <div class="stage-wrap" id="stageWrap" style="display:none;">
+      <div id="cropStage">
+        <img id="cropImg">
+        <div id="selection"></div>
+      </div>
+      <p class="note" style="display:inline-block;">Drag on the image to draw a crop box, then drag it to reposition.</p>
+      <div class="actions-row" style="justify-content:center;">
+        <button class="btn btn-gold" id="cropBtn">Crop Label</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another</button>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon" aria-hidden="true">&#9989;</div>
+      <h3>Cropped!</h3>
+      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
+      <button class="btn btn-gold mt-20" id="downloadBtn">&#11015; Download Label</button>
+    </div>
+
+    <p class="note">&#128274; Privacy: Cropping happens locally in your browser &mdash; nothing is uploaded.</p>
+  </div>
+
+  <section class="extra-section">
+    <h2>How to Use Amazon Shipping Label Crop</h2>
+    <ol class="steps-list">
+      <li><strong>Upload your Amazon screenshot</strong><span>Click the dropzone or drag and drop a JPG, PNG or WebP screenshot of your Amazon order label or invoice.</span></li>
+      <li><strong>Draw the crop box</strong><span>Drag on the image to draw a box around just the label &mdash; it's automatically locked to the standard 4&times;6 ratio used by Amazon labels.</span></li>
+      <li><strong>Reposition if needed</strong><span>Drag the selection box to fine-tune its position before cropping.</span></li>
+      <li><strong>Crop and download</strong><span>Click "Crop Label" to generate just the Amazon shipping label, then download it ready for printing.</span></li>
+    </ol>
+  </section>
+
+  <section class="extra-section">
+    <h2>About Amazon Shipping Label Crop</h2>
+    <p>Amazon Shipping Label Crop helps sellers quickly cut just the shipping label out of a full Amazon order screenshot or invoice &mdash; no more printing an entire page to get one label. The crop box is locked to the standard 4&times;6 inch thermal label ratio used for Amazon shipments, so you get a clean, print-ready crop every time without eyeballing the proportions. Everything happens locally in your browser using the Canvas API, so your Amazon order screenshots are never uploaded anywhere.</p>
+  </section>
+
+  <section class="extra-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Why is this page locked to a 4&times;6 ratio?</button>
+      <div class="faq-a"><p>Amazon shipping labels are printed at the standard 4&times;6 inch thermal label size, so this page locks your crop box to that ratio (2:3) automatically &mdash; you just drag to position it.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Can I crop labels from a full invoice screenshot?</button>
+      <div class="faq-a"><p>Yes &mdash; upload the full Amazon screenshot or page image, then draw your crop box around just the label portion, ignoring the invoice details around it.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">What image formats are supported?</button>
+      <div class="faq-a"><p>JPG, PNG and WebP images. If your Amazon label is in a PDF, use the PDF to JPG tool first to convert it to an image.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Is my Amazon order screenshot uploaded anywhere?</button>
+      <div class="faq-a"><p>No. Cropping is performed locally using your browser's Canvas API &mdash; nothing is sent to a server.</p></div>
+    </div>
+  </section>
+
+  <section class="extra-section">
+    <h2>Related Tools</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="../pages/shipping-label.html"><div class="tool-icon" aria-hidden="true">&#127991;&#65039;</div><h3>All Shipping Labels</h3><p>Crop labels for every supported platform.</p></a>
+      <a class="tool-card" href="../tools/crop-image.html"><div class="tool-icon" aria-hidden="true">&#9986;&#65039;</div><h3>Crop Image</h3><p>Crop any image to the perfect frame.</p></a>
+      <a class="tool-card" href="../tools/pdf-to-jpg.html"><div class="tool-icon" aria-hidden="true">&#128444;&#65039;</div><h3>PDF to JPG</h3><p>Convert every PDF page into a JPG image.</p></a>
+      <a class="tool-card" href="../tools/barcode-generator.html"><div class="tool-icon" aria-hidden="true">&#128230;</div><h3>Barcode Generator</h3><p>Create printable barcodes for product labels.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;"><span class="logo-mark">TN</span>Tool<span>Nest</span></div>
+        <p style="font-size:13.5px;max-width:280px;">Free online PDF, image &amp; calculator tools. Everything runs locally in your browser &mdash; your files are never uploaded to any server.</p>
+      </div>
+      <div class="footer-pdf-col">
+        <h4>PDF Tools</h4>
+        <ul class="footer-pdf-list">
+          <li><a href="../tools/merge-pdf.html">Merge PDF</a></li>
+          <li><a href="../tools/split-pdf.html">Split PDF</a></li>
+          <li><a href="../tools/compress-pdf.html">Compress PDF</a></li>
+          <li><a href="../tools/pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="../tools/jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="../tools/rotate-pdf.html">Rotate PDF</a></li>
+          <li><a href="../tools/word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="../tools/pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="../tools/unlock-pdf.html">Unlock PDF</a></li>
+          <li><a href="../tools/watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="../tools/sign-pdf.html">Sign PDF</a></li>
+          <li><a href="../tools/organize-pdf.html">Organize PDF</a></li>
+          <li><a href="../tools/page-numbers.html">Page Numbers</a></li>
+          <li><a href="../tools/crop-pdf.html">Crop PDF</a></li>
+          <li><a href="../tools/html-to-pdf.html">HTML to PDF</a></li>
+          <li><a href="../tools/pdf-to-powerpoint.html">PDF to PowerPoint</a></li>
+          <li><a href="../tools/excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="../tools/compare-pdf.html">Compare PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="../tools/compress-image.html">Compress Image</a></li>
+          <li><a href="../tools/convert-image.html">Convert Image</a></li>
+          <li><a href="../tools/resize-image.html">Resize Image</a></li>
+          <li><a href="../tools/remove-background.html">Remove Background</a></li>
+          <li><a href="../tools/crop-image.html">Crop Image</a></li>
+          <li><a href="../tools/upscale-image.html">Upscale Image</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Other Tools</h4>
+        <ul>
+          <li><a href="../tools/qr-generator.html">QR Code Generator</a></li>
+          <li><a href="../tools/password-generator.html">Password Generator</a></li>
+          <li><a href="../tools/word-counter.html">Word Counter</a></li>
+          <li><a href="../tools/unit-converter.html">Unit Converter</a></li>
+          <li><a href="../tools/barcode-generator.html">Barcode Generator</a></li>
+          <li><a href="../tools/case-converter.html">Case Converter</a></li>
+          <li><a href="../tools/image-to-base64.html">Image to Base64</a></li>
+          <li><a href="../tools/svg-to-css.html">SVG to CSS</a></li>
+          <li><a href="../tools/shipping-label-crop.html">Shipping Label Crop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="../calculators/bmi-calculator.html">BMI Calculator</a></li>
+          <li><a href="../calculators/age-calculator.html">Age Calculator</a></li>
+          <li><a href="../calculators/emi-calculator.html">EMI Calculator</a></li>
+          <li><a href="../calculators/percentage-calculator.html">Percentage Calculator</a></li>
+          <li><a href="../calculators/gst-calculator.html">GST Calculator</a></li>
+          <li><a href="../calculators/sip-calculator.html">SIP Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/faq.html">FAQ</a>
+        <a href="../pages/contact.html">Contact</a>
+        <a href="../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../pages/terms-of-service.html">Terms of Service</a>
+      </div>
+      &copy; <span class="footer-year"></span> ToolNest. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var stageWrap = document.getElementById('stageWrap');
+  var cropImg = document.getElementById('cropImg');
+  var selection = document.getElementById('selection');
+  var cropBtn = document.getElementById('cropBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var resultBox = document.getElementById('resultBox');
+  var previewImg = document.getElementById('previewImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null, naturalImg = null;
+  var sel = null;
+  var aspectRatio = 0.667;
+  var activePlatform = 'Amazon';
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Please select a JPG, PNG or WebP image.'); return; }
+    currentFile = f;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        naturalImg = img;
+        cropImg.src = e.target.result;
+        stageWrap.style.display = 'block';
+        resultBox.classList.remove('show');
+        selection.style.display = 'none';
+        sel = null;
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(f);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; stageWrap.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  var stage = document.getElementById('cropStage');
+  var dragMode = null, startX, startY, origSel;
+
+  stage.addEventListener('mousedown', function (e) {
+    var rect = stage.getBoundingClientRect();
+    var x = e.clientX - rect.left, y = e.clientY - rect.top;
+
+    if (sel && e.target === selection) {
+      dragMode = 'move';
+      startX = x; startY = y;
+      origSel = Object.assign({}, sel);
+    } else {
+      dragMode = 'new';
+      sel = { x: x, y: y, w: 0, h: 0 };
+      startX = x; startY = y;
+      selection.style.display = 'block';
+      renderSel(rect);
+    }
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', function (e) {
+    if (!dragMode) return;
+    var rect = stage.getBoundingClientRect();
+    var x = Math.min(Math.max(e.clientX - rect.left, 0), rect.width);
+    var y = Math.min(Math.max(e.clientY - rect.top, 0), rect.height);
+
+    if (dragMode === 'new') {
+      var dx = x - startX;
+      var dy = y - startY;
+      sel.w = dx;
+      var hSign = dy >= 0 ? 1 : -1;
+      sel.h = hSign * Math.abs(dx) * aspectRatio;
+    } else if (dragMode === 'move') {
+      var mdx = x - startX, mdy = y - startY;
+      sel.x = origSel.x + mdx;
+      sel.y = origSel.y + mdy;
+    }
+    renderSel(rect);
+  });
+
+  window.addEventListener('mouseup', function () { dragMode = null; });
+
+  function renderSel(rect) {
+    var x = sel.w < 0 ? sel.x + sel.w : sel.x;
+    var y = sel.h < 0 ? sel.y + sel.h : sel.y;
+    var w = Math.abs(sel.w);
+    var h = Math.abs(sel.h);
+    selection.style.left = x + 'px';
+    selection.style.top = y + 'px';
+    selection.style.width = w + 'px';
+    selection.style.height = h + 'px';
+  }
+
+  cropBtn.addEventListener('click', function () {
+    if (!sel || Math.abs(sel.w) < 5 || Math.abs(sel.h) < 5) { alert('Please drag to select a crop area first.'); return; }
+    var rect = stage.getBoundingClientRect();
+    var scaleX = naturalImg.width / rect.width;
+    var scaleY = naturalImg.height / rect.height;
+
+    var x = (sel.w < 0 ? sel.x + sel.w : sel.x) * scaleX;
+    var y = (sel.h < 0 ? sel.y + sel.h : sel.y) * scaleY;
+    var w = Math.abs(sel.w) * scaleX;
+    var h = Math.abs(sel.h) * scaleY;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(naturalImg, x, y, w, h, 0, 0, w, h);
+
+    var mime = currentFile.type === 'image/png' ? 'image/png' : 'image/jpeg';
+    canvas.toBlob(function (blob) {
+      resultBlob = blob;
+      previewImg.src = URL.createObjectURL(blob);
+      resultBox.classList.add('show');
+    }, mime, 0.92);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) {
+      var slug = activePlatform.toLowerCase().replace(/\s+/g, '-');
+      downloadBlob(resultBlob, currentFile.name.replace(/\.[^.]+$/, '') + '-' + slug + '-label.' + (currentFile.type === 'image/png' ? 'png' : 'jpg'));
+    }
+  });
+</script>
+</body>
+</html>
