@@ -128,6 +128,51 @@
       <div class="small" id="breakdown" style="margin-top:10px;"></div>
     </div>
   </div>
+
+  <section class="extra-section">
+    <h2>How to Use the GST Calculator</h2>
+    <ol class="steps-list">
+      <li><strong>Enter the amount</strong><span>Type the base figure you want to add tax to, or the total you want to remove tax from.</span></li>
+      <li><strong>Set the GST rate</strong><span>Enter the applicable GST/VAT percentage — it defaults to 18%, a common slab, but you can change it to any rate.</span></li>
+      <li><strong>Choose Add or Remove GST</strong><span>Pick "Add GST" if your amount excludes tax, or "Remove GST" if it already includes tax and you want the pre-tax base.</span></li>
+      <li><strong>Click Calculate</strong><span>Press the button to see the base amount, GST amount, and total, broken down clearly.</span></li>
+    </ol>
+  </section>
+
+  <section class="extra-section">
+    <h2>About GST Calculator</h2>
+    <p>This tool lets you quickly add GST (or VAT) to a price, or reverse-calculate the pre-tax base amount from a tax-inclusive total. It works with any tax percentage, so it's equally useful for GST, VAT, or sales tax in any currency. The math runs instantly in your browser — no amounts are ever uploaded or logged on a server.</p>
+  </section>
+
+  <section class="extra-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button type="button" class="faq-q">What's the difference between "Add GST" and "Remove GST"?</button>
+      <div class="faq-a"><p>"Add GST" treats your entered amount as the tax-exclusive base and calculates the tax-inclusive total. "Remove GST" treats your entered amount as the tax-inclusive total and works backward to find the tax-exclusive base.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Can I use this for VAT or other sales taxes, not just GST?</button>
+      <div class="faq-a"><p>Yes. The calculation is a generic percentage-based tax calculation, so it works for GST, VAT, or any other flat-rate sales tax — just enter the correct rate.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Why isn't removing GST simply the total minus the GST rate percentage?</button>
+      <div class="faq-a"><p>Because the GST rate applies to the base amount, not the total. Removing GST requires dividing the total by (1 + rate/100) to correctly isolate the original base, rather than subtracting the percentage directly from the total.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Is this calculator free to use for business invoices?</button>
+      <div class="faq-a"><p>Yes, it's completely free with no limits. However, for official tax filing or invoicing, always double-check figures against your accounting software or a tax professional.</p></div>
+    </div>
+  </section>
+
+  <section class="extra-section">
+    <h2>Related Tools</h2>
+    <div class="related-tools-grid">
+      <a href="../calculators/percentage-calculator.html">Percentage Calculator</a>
+      <a href="../calculators/emi-calculator.html">EMI Calculator</a>
+      <a href="../calculators/sip-calculator.html">SIP Calculator</a>
+      <a href="../calculators/bmi-calculator.html">BMI Calculator</a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">

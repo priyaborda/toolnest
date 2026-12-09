@@ -49,6 +49,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var yearEl = document.querySelector('.footer-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function (item) {
+    var q = item.querySelector('.faq-q');
+    if (!q) return;
+    q.setAttribute('aria-expanded', 'false');
+    q.addEventListener('click', function () {
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
 });
 
 function fmtBytes(bytes) {

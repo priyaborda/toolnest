@@ -150,6 +150,51 @@
 
     <p class="note">🔒 Privacy: Processed locally in your browser. Note: this is a quick sharpened enlargement, not an AI super-resolution model — it works best on modest scale increases.</p>
   </div>
+
+  <section class="extra-section">
+    <h2>How to Use the Upscale Image Tool</h2>
+    <ol class="steps-list">
+      <li><strong>Upload your image</strong><span>Click the dropzone or drag and drop a JPG, PNG or WebP file.</span></li>
+      <li><strong>Choose a scale factor</strong><span>Pick 2x or 4x to decide how much larger the output should be.</span></li>
+      <li><strong>Set the sharpening level</strong><span>Select Normal, Strong or None to control how crisp the enlarged edges look.</span></li>
+      <li><strong>Upscale and download</strong><span>Click "Upscale Image", preview the result, and download the enlarged file.</span></li>
+    </ol>
+  </section>
+
+  <section class="extra-section">
+    <h2>About Upscale Image</h2>
+    <p>Upscale Image enlarges a photo by 2x or 4x using smooth interpolation plus a sharpening pass, which helps small or low-resolution images look better when displayed larger or printed. It's a fast, lightweight enlargement rather than a full AI super-resolution model, so it works best on modest scale increases. Processing happens entirely in your browser — your image is never uploaded.</p>
+  </section>
+
+  <section class="extra-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Does this add real detail like AI upscalers do?</button>
+      <div class="faq-a"><p>No — it uses smooth interpolation and sharpening rather than an AI super-resolution model, so it enlarges existing detail cleanly but doesn't invent new detail.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Should I use 2x or 4x?</button>
+      <div class="faq-a"><p>2x usually gives the cleanest results. 4x enlarges more but can look softer, especially on already low-resolution source images.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">What does the sharpening setting do?</button>
+      <div class="faq-a"><p>It applies an edge-enhancement filter after enlarging to counteract the softness that scaling up naturally introduces. "Strong" sharpens more aggressively; "None" skips this step.</p></div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q">Is my image uploaded during upscaling?</button>
+      <div class="faq-a"><p>No. All processing happens locally in your browser using the Canvas API — your file stays on your device.</p></div>
+    </div>
+  </section>
+
+  <section class="extra-section">
+    <h2>Related Tools</h2>
+    <div class="related-tools-grid">
+      <a href="../tools/resize-image.html">Resize Image</a>
+      <a href="../tools/compress-image.html">Compress Image</a>
+      <a href="../tools/crop-image.html">Crop Image</a>
+      <a href="../tools/convert-image.html">Convert Image</a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">

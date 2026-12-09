@@ -610,6 +610,110 @@ body{overflow-x:hidden;}
   letter-spacing:.03em;text-transform:uppercase;
 }
 
+/* ===== Tool extras: how-to, about, FAQ, related ===== */
+.extra-section{
+  max-width:760px;
+  margin:48px auto 0;
+}
+.extra-section h2{
+  font-size:22px;
+  margin-bottom:16px;
+}
+.extra-section>p{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.7;
+}
+.steps-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  counter-reset:step;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.steps-list li{
+  counter-increment:step;
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.steps-list li::before{
+  content:counter(step);
+  flex:none;
+  width:32px;height:32px;
+  border-radius:50%;
+  background:var(--forest);
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Inter',sans-serif;
+}
+.steps-list strong{display:block;margin-bottom:3px;color:var(--text);}
+.steps-list span{color:var(--muted);font-size:14.5px;line-height:1.6;}
+
+.faq-item{
+  border-bottom:1px solid var(--border);
+}
+.faq-item:first-child{border-top:1px solid var(--border);}
+.faq-q{
+  width:100%;
+  text-align:left;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  font-size:15.5px;
+  font-weight:600;
+  color:var(--text);
+  padding:16px 28px 16px 0;
+  position:relative;
+}
+.faq-q::after{
+  content:'+';
+  position:absolute;
+  right:4px;top:50%;
+  transform:translateY(-50%);
+  font-size:20px;
+  color:var(--brass);
+  font-weight:400;
+}
+.faq-item.open .faq-q::after{content:'\2212';}
+.faq-a{
+  display:none;
+  color:var(--muted);
+  font-size:14.5px;
+  line-height:1.7;
+  padding:0 28px 18px 0;
+}
+.faq-item.open .faq-a{display:block;}
+
+.related-tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:14px;
+}
+.related-tools-grid a{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  text-align:center;
+  transition:.2s;
+}
+.related-tools-grid a:hover{
+  border-color:var(--brass-light);
+  color:var(--brass);
+  box-shadow:var(--shadow-hover);
+  transform:translateY(-2px);
+}
+
 /* ===== Footer ===== */
 .site-footer{
   background:var(--ink);
