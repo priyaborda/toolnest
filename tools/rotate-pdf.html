@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotate PDF Online Free — ToolNest</title>
+<meta name="description" content="Rotate PDF pages 90, 180 or 270 degrees for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Rotate PDF</div>
+  <div class="tool-header">
+    <h1>🔄 Rotate PDF</h1>
+    <p>Rotate every page of a PDF — or just the ones you choose — to the correct orientation.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📄</div>
+      <p><strong>Click to choose a PDF file</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="application/pdf" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="field-row mt-20">
+        <div class="field">
+          <label>Rotate direction</label>
+          <select id="direction">
+            <option value="90">90° clockwise</option>
+            <option value="180">180°</option>
+            <option value="-90">90° counter-clockwise</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Apply to</label>
+          <select id="applyTo">
+            <option value="all">All pages</option>
+            <option value="custom">Specific pages (e.g. 1-3,5)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row" id="pageRangeRow" style="display:none;">
+        <div class="field" style="flex:2;">
+          <label>Pages</label>
+          <input type="text" id="pageRange" placeholder="e.g. 1-3,5">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="rotateBtn">Rotate PDF</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another File</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Rotating pages…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Rotated successfully!</h3>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Rotated PDF</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Your PDF is rotated locally in your browser — nothing is uploaded.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var direction = document.getElementById('direction');
+  var applyTo = document.getElementById('applyTo');
+  var pageRangeRow = document.getElementById('pageRangeRow');
+  var pageRange = document.getElementById('pageRange');
+  var rotateBtn = document.getElementById('rotateBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+  applyTo.addEventListener('change', function () {
+    pageRangeRow.style.display = this.value === 'custom' ? 'flex' : 'none';
+  });
+
+  function handleFile(f) {
+    if (f.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">📄 <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + fmtBytes(f.size) + '</small></div>';
+    options.style.display = 'block';
+    resultBox.classList.remove('show');
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  function parseRanges(str, maxPage) {
+    var out = [];
+    str.split(',').forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (part.indexOf('-') !== -1) {
+        var b = part.split('-');
+        var a = parseInt(b[0]), z = parseInt(b[1]);
+        for (var i = a; i <= z; i++) if (i >= 1 && i <= maxPage) out.push(i - 1);
+      } else {
+        var n = parseInt(part);
+        if (n >= 1 && n <= maxPage) out.push(n - 1);
+      }
+    });
+    return out;
+  }
+
+  rotateBtn.addEventListener('click', async function () {
+    if (!currentFile) return;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '20%';
+    rotateBtn.disabled = true;
+
+    try {
+      var bytes = await currentFile.arrayBuffer();
+      var pdf = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+      var pages = pdf.getPages();
+      var deg = parseInt(direction.value);
+
+      var indices;
+      if (applyTo.value === 'all') {
+        indices = pages.map(function (_, i) { return i; });
+      } else {
+        indices = parseRanges(pageRange.value, pages.length);
+        if (indices.length === 0) { alert('No valid pages found in that range.'); progressWrap.style.display = 'none'; rotateBtn.disabled = false; return; }
+      }
+
+      indices.forEach(function (i) {
+        var page = pages[i];
+        var current = page.getRotation().angle;
+        page.setRotation(PDFLib.degrees(current + deg));
+      });
+
+      progressFill.style.width = '80%';
+      var outBytes = await pdf.save();
+      resultBlob = new Blob([outBytes], { type: 'application/pdf' });
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 250);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    rotateBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.pdf$/i, '') + '-rotated.pdf');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Counter Online Free — ToolNest</title>
+<meta name="description" content="Count words, characters, sentences and reading time for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  textarea{
+    width:100%;min-height:220px;padding:16px;border:1px solid var(--border);border-radius:8px;
+    font-family:inherit;font-size:15px;resize:vertical;outline:none;
+  }
+  textarea:focus{border-color:var(--gold);}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:20px;}
+  .stat{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;}
+  .stat .num{font-size:22px;font-weight:700;color:var(--navy);}
+  .stat .lbl{font-size:12px;color:var(--muted);margin-top:4px;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#other-tools">Other Tools</a> / Word Counter</div>
+  <div class="tool-header">
+    <h1>🔢 Word Counter</h1>
+    <p>Count words, characters, sentences and estimate reading time as you type.</p>
+  </div>
+
+  <div class="tool-panel">
+    <textarea id="textArea" placeholder="Start typing or paste your text here…"></textarea>
+    <div class="stat-grid">
+      <div class="stat"><div class="num" id="wordCount">0</div><div class="lbl">Words</div></div>
+      <div class="stat"><div class="num" id="charCount">0</div><div class="lbl">Characters</div></div>
+      <div class="stat"><div class="num" id="charNoSpace">0</div><div class="lbl">Chars (no space)</div></div>
+      <div class="stat"><div class="num" id="sentenceCount">0</div><div class="lbl">Sentences</div></div>
+      <div class="stat"><div class="num" id="paraCount">0</div><div class="lbl">Paragraphs</div></div>
+      <div class="stat"><div class="num" id="readTime">0 min</div><div class="lbl">Reading time</div></div>
+    </div>
+    <p class="note">🔒 Privacy: Your text stays in your browser — it is never uploaded or stored.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var textArea = document.getElementById('textArea');
+  var wordCount = document.getElementById('wordCount');
+  var charCount = document.getElementById('charCount');
+  var charNoSpace = document.getElementById('charNoSpace');
+  var sentenceCount = document.getElementById('sentenceCount');
+  var paraCount = document.getElementById('paraCount');
+  var readTime = document.getElementById('readTime');
+
+  function update() {
+    var text = textArea.value;
+    var words = text.trim() === '' ? [] : text.trim().split(/\s+/);
+    var sentences = text.trim() === '' ? [] : text.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; });
+    var paras = text.trim() === '' ? [] : text.split(/\n+/).filter(function (p) { return p.trim().length > 0; });
+
+    wordCount.textContent = words.length;
+    charCount.textContent = text.length;
+    charNoSpace.textContent = text.replace(/\s/g, '').length;
+    sentenceCount.textContent = sentences.length;
+    paraCount.textContent = paras.length;
+    readTime.textContent = Math.max(1, Math.ceil(words.length / 200)) + ' min';
+  }
+
+  textArea.addEventListener('input', update);
+  update();
+</script>
+</body>
+</html>

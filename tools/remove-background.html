@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove Background from Image Online Free — ToolNest</title>
+<meta name="description" content="Automatically remove the background from any photo using AI, free and in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#image-tools">Image Tools</a> / Remove Background</div>
+  <div class="tool-header">
+    <h1>🪄 Remove Background</h1>
+    <p>Automatically erase the background from any photo using an on-device AI model — no account, no watermark.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">🖼️</div>
+      <p><strong>Click to choose an image</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div class="actions-row" id="actionsRow" style="display:none;">
+      <button class="btn btn-gold" id="removeBtn">Remove Background</button>
+      <button class="btn btn-outline" id="clearBtn">Choose Another</button>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">Loading AI model (first time only)…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Background removed!</h3>
+      <div class="preview-compare">
+        <div class="preview-box"><img id="origImg"><div class="cap">Original</div></div>
+        <div class="preview-box"><img id="resultImg"><div class="cap">Result (transparent PNG)</div></div>
+      </div>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download PNG</button>
+    </div>
+
+    <p class="note">ℹ️ Processing runs fully in your browser using an on-device AI model. The first run downloads the model (~a few MB) — later runs are instant. An internet connection is required once to fetch the model.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script type="module">
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var actionsRow = document.getElementById('actionsRow');
+  var removeBtn = document.getElementById('removeBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var progressLabel = document.getElementById('progressLabel');
+  var resultBox = document.getElementById('resultBox');
+  var origImg = document.getElementById('origImg');
+  var resultImg = document.getElementById('resultImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Please select a JPG, PNG or WebP image.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">🖼️ <span>' + f.name + '</span></div><small style="color:#5c6b7a;">' + fmtBytes(f.size) + '</small></div>';
+    actionsRow.style.display = 'flex';
+    resultBox.classList.remove('show');
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; actionsRow.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  removeBtn.addEventListener('click', async function () {
+    if (!currentFile) return;
+    removeBtn.disabled = true;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '15%';
+    progressLabel.textContent = 'Loading AI model (first time only)…';
+
+    try {
+      var mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.8/dist/browser.mjs');
+      progressFill.style.width = '35%';
+      progressLabel.textContent = 'Removing background…';
+
+      var blob = await mod.removeBackground(currentFile, {
+        publicPath: 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.8/dist/',
+        progress: function (key, current, total) {
+          var pct = 35 + Math.round((current / total) * 60);
+          progressFill.style.width = Math.min(pct, 95) + '%';
+        }
+      });
+
+      resultBlob = blob;
+      origImg.src = URL.createObjectURL(currentFile);
+      resultImg.src = URL.createObjectURL(blob);
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 250);
+    } catch (err) {
+      alert('Could not remove background. This tool needs an internet connection to download the AI model the first time. (' + err.message + ')');
+      progressWrap.style.display = 'none';
+    }
+    removeBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.[^.]+$/, '') + '-no-bg.png');
+  });
+</script>
+</body>
+</html>

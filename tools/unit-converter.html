@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Converter Online Free — ToolNest</title>
+<meta name="description" content="Convert length, weight, temperature, area and volume units for free.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+  .tabs button{flex:1;min-width:100px;border:1px solid var(--border);background:#fff;padding:10px;border-radius:3px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.03em;}
+  .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#other-tools">Other Tools</a> / Unit Converter</div>
+  <div class="tool-header">
+    <h1>📏 Unit Converter</h1>
+    <p>Convert length, weight, temperature, area and volume between common units.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tabs">
+      <button class="active" data-cat="length">Length</button>
+      <button data-cat="weight">Weight</button>
+      <button data-cat="temperature">Temperature</button>
+      <button data-cat="area">Area</button>
+      <button data-cat="volume">Volume</button>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>From</label>
+        <input type="number" id="fromValue" value="1">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <select id="fromUnit"></select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>To</label>
+        <input type="number" id="toValue" readonly>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <select id="toUnit"></select>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var units = {
+    length: {
+      base: 'm',
+      options: { mm: 0.001, cm: 0.01, m: 1, km: 1000, inch: 0.0254, foot: 0.3048, yard: 0.9144, mile: 1609.344 }
+    },
+    weight: {
+      base: 'kg',
+      options: { mg: 0.000001, g: 0.001, kg: 1, tonne: 1000, ounce: 0.0283495, pound: 0.453592 }
+    },
+    area: {
+      base: 'sqm',
+      options: { sqm: 1, sqkm: 1000000, sqft: 0.092903, sqyard: 0.836127, acre: 4046.86, hectare: 10000 }
+    },
+    volume: {
+      base: 'liter',
+      options: { ml: 0.001, liter: 1, gallon: 3.78541, quart: 0.946353, cup: 0.236588 }
+    }
+  };
+
+  var tabs = document.querySelectorAll('.tabs button');
+  var fromValue = document.getElementById('fromValue');
+  var toValue = document.getElementById('toValue');
+  var fromUnit = document.getElementById('fromUnit');
+  var toUnit = document.getElementById('toUnit');
+  var currentCat = 'length';
+
+  function populateUnits(cat) {
+    fromUnit.innerHTML = '';
+    toUnit.innerHTML = '';
+    if (cat === 'temperature') {
+      ['celsius', 'fahrenheit', 'kelvin'].forEach(function (u) {
+        fromUnit.innerHTML += '<option value="' + u + '">' + u + '</option>';
+        toUnit.innerHTML += '<option value="' + u + '">' + u + '</option>';
+      });
+      toUnit.value = 'fahrenheit';
+    } else {
+      var opts = Object.keys(units[cat].options);
+      opts.forEach(function (u) {
+        fromUnit.innerHTML += '<option value="' + u + '">' + u + '</option>';
+        toUnit.innerHTML += '<option value="' + u + '">' + u + '</option>';
+      });
+      toUnit.value = opts[1] || opts[0];
+    }
+  }
+
+  function toCelsius(v, unit) {
+    if (unit === 'celsius') return v;
+    if (unit === 'fahrenheit') return (v - 32) * 5 / 9;
+    if (unit === 'kelvin') return v - 273.15;
+  }
+  function fromCelsius(v, unit) {
+    if (unit === 'celsius') return v;
+    if (unit === 'fahrenheit') return v * 9 / 5 + 32;
+    if (unit === 'kelvin') return v + 273.15;
+  }
+
+  function convert() {
+    var v = parseFloat(fromValue.value);
+    if (isNaN(v)) { toValue.value = ''; return; }
+    var result;
+    if (currentCat === 'temperature') {
+      result = fromCelsius(toCelsius(v, fromUnit.value), toUnit.value);
+    } else {
+      var opts = units[currentCat].options;
+      var baseVal = v * opts[fromUnit.value];
+      result = baseVal / opts[toUnit.value];
+    }
+    toValue.value = Math.round(result * 1000000) / 1000000;
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      currentCat = this.getAttribute('data-cat');
+      populateUnits(currentCat);
+      convert();
+    });
+  });
+
+  fromValue.addEventListener('input', convert);
+  fromUnit.addEventListener('change', convert);
+  toUnit.addEventListener('change', convert);
+
+  populateUnits(currentCat);
+  convert();
+</script>
+</body>
+</html>

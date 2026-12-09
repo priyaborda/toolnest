@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon — ToolNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="index.html#pdf-tools">PDF Tools</a>
+      <a href="index.html#image-tools">Image Tools</a>
+      <a href="index.html#other-tools">Other Tools</a>
+      <a href="index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Coming Soon</div>
+  <div class="tool-header">
+    <h1 id="toolName">This tool</h1>
+    <p>is coming soon! We're working on it as part of our next update. Meanwhile, explore the tools that are already live below.</p>
+  </div>
+  <div class="text-center mt-20">
+    <a href="index.html" class="btn btn-gold">⬅ Back to all tools</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var tool = params.get('tool');
+  if (tool) document.getElementById('toolName').textContent = tool + ' — Coming Soon';
+</script>
+</body>
+</html>

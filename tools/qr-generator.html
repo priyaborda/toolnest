@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator Online Free — ToolNest</title>
+<meta name="description" content="Generate a free QR code for any text, link, or contact info, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#other-tools">Other Tools</a> / QR Code Generator</div>
+  <div class="tool-header">
+    <h1>🔳 QR Code Generator</h1>
+    <p>Create a free QR code for a link, text, email or phone number — instantly.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="field-row">
+      <div class="field" style="flex:2;">
+        <label>Text or URL</label>
+        <input type="text" id="qrText" placeholder="https://example.com" value="https://example.com">
+      </div>
+      <div class="field">
+        <label>Size</label>
+        <select id="qrSize">
+          <option value="200">200 × 200</option>
+          <option value="300" selected>300 × 300</option>
+          <option value="500">500 × 500</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions-row">
+      <button class="btn btn-gold" id="generateBtn">Generate QR Code</button>
+    </div>
+
+    <div class="result-box show" id="resultBox" style="margin-top:26px;">
+      <div id="qrContainer" style="display:flex;justify-content:center;padding:14px;background:#fff;"></div>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download QR Code (PNG)</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Your QR code is generated entirely in your browser.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  var qrText = document.getElementById('qrText');
+  var qrSize = document.getElementById('qrSize');
+  var generateBtn = document.getElementById('generateBtn');
+  var qrContainer = document.getElementById('qrContainer');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var qrInstance = null;
+
+  function render() {
+    qrContainer.innerHTML = '';
+    var size = parseInt(qrSize.value);
+    qrInstance = new QRCode(qrContainer, {
+      text: qrText.value || 'https://example.com',
+      width: size,
+      height: size,
+      colorDark: '#0b2545',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+  generateBtn.addEventListener('click', render);
+  render();
+
+  downloadBtn.addEventListener('click', function () {
+    var img = qrContainer.querySelector('img');
+    var canvas = qrContainer.querySelector('canvas');
+    var src = img ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
+    if (!src) return;
+    var a = document.createElement('a');
+    a.href = src;
+    a.download = 'qr-code.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+</script>
+</body>
+</html>

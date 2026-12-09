@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator Online Free — ToolNest</title>
+<meta name="description" content="Quickly calculate percentages, percentage change and more, for free.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .tabs button{flex:1;min-width:140px;border:1px solid var(--border);background:#fff;padding:10px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--navy);}
+  .tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .calc-mode{display:none;}
+  .calc-mode.active{display:block;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Percentage Calculator</div>
+  <div class="tool-header">
+    <h1>％ Percentage Calculator</h1>
+    <p>Three handy modes: find a percentage of a number, find what % one number is of another, or find percentage change.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tabs">
+      <button class="active" data-mode="of">X% of Y</button>
+      <button data-mode="isWhat">X is what % of Y</button>
+      <button data-mode="change">% Change</button>
+    </div>
+
+    <div class="calc-mode active" data-mode="of">
+      <div class="field-row">
+        <div class="field"><label>Percentage (%)</label><input type="number" id="of_x" placeholder="e.g. 20"></div>
+        <div class="field"><label>Of number</label><input type="number" id="of_y" placeholder="e.g. 150"></div>
+      </div>
+    </div>
+    <div class="calc-mode" data-mode="isWhat">
+      <div class="field-row">
+        <div class="field"><label>Number</label><input type="number" id="iw_x" placeholder="e.g. 30"></div>
+        <div class="field"><label>Is what % of</label><input type="number" id="iw_y" placeholder="e.g. 150"></div>
+      </div>
+    </div>
+    <div class="calc-mode" data-mode="change">
+      <div class="field-row">
+        <div class="field"><label>From value</label><input type="number" id="ch_x" placeholder="e.g. 100"></div>
+        <div class="field"><label>To value</label><input type="number" id="ch_y" placeholder="e.g. 125"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold btn-block" id="calcBtn">Calculate</button>
+
+    <div class="calc-result" id="result">
+      <div class="big" id="resValue">--</div>
+      <div class="small" id="resDetail"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var currentMode = 'of';
+  var tabBtns = document.querySelectorAll('.tabs button');
+  var modeBlocks = document.querySelectorAll('.calc-mode');
+  var calcBtn = document.getElementById('calcBtn');
+  var result = document.getElementById('result');
+  var resValue = document.getElementById('resValue');
+  var resDetail = document.getElementById('resDetail');
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabBtns.forEach(function (b) { b.classList.remove('active'); });
+      modeBlocks.forEach(function (b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      currentMode = this.getAttribute('data-mode');
+      document.querySelector('.calc-mode[data-mode="' + currentMode + '"]').classList.add('active');
+      result.classList.remove('show');
+    });
+  });
+
+  calcBtn.addEventListener('click', function () {
+    if (currentMode === 'of') {
+      var x = parseFloat(document.getElementById('of_x').value);
+      var y = parseFloat(document.getElementById('of_y').value);
+      if (isNaN(x) || isNaN(y)) { alert('Please fill in both fields.'); return; }
+      var r = (x / 100) * y;
+      resValue.textContent = r.toLocaleString();
+      resDetail.textContent = x + '% of ' + y + ' = ' + r.toLocaleString();
+    } else if (currentMode === 'isWhat') {
+      var x2 = parseFloat(document.getElementById('iw_x').value);
+      var y2 = parseFloat(document.getElementById('iw_y').value);
+      if (isNaN(x2) || isNaN(y2) || y2 === 0) { alert('Please fill in both fields.'); return; }
+      var r2 = (x2 / y2) * 100;
+      resValue.textContent = r2.toFixed(2) + '%';
+      resDetail.textContent = x2 + ' is ' + r2.toFixed(2) + '% of ' + y2;
+    } else {
+      var x3 = parseFloat(document.getElementById('ch_x').value);
+      var y3 = parseFloat(document.getElementById('ch_y').value);
+      if (isNaN(x3) || isNaN(y3) || x3 === 0) { alert('Please fill in both fields.'); return; }
+      var r3 = ((y3 - x3) / Math.abs(x3)) * 100;
+      resValue.textContent = (r3 >= 0 ? '+' : '') + r3.toFixed(2) + '%';
+      resDetail.textContent = 'Change from ' + x3 + ' to ' + y3;
+    }
+    result.classList.add('show');
+  });
+</script>
+</body>
+</html>

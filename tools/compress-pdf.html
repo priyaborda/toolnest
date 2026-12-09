@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compress PDF Online Free — ToolNest</title>
+<meta name="description" content="Reduce the file size of your PDF for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Compress PDF</div>
+  <div class="tool-header">
+    <h1>🗜️ Compress PDF</h1>
+    <p>Reduce the size of your PDF so it's easier to share and email.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📄</div>
+      <p><strong>Click to choose a PDF file</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="application/pdf" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="field-row mt-20">
+        <div class="field">
+          <label>Compression level</label>
+          <select id="level">
+            <option value="low">Low — best quality</option>
+            <option value="medium" selected>Medium — recommended</option>
+            <option value="high">High — smallest size</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="compressBtn">Compress PDF</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another File</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">Compressing…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3 id="resultTitle">Done!</h3>
+      <p id="resultSub" style="color:#5c6b7a;font-size:14px;"></p>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Compressed PDF</button>
+    </div>
+
+    <p class="note">ℹ️ Compression works by converting each page into an optimized image internally — great for scanned / image-heavy PDFs. Text will no longer be selectable in the output.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var levelSelect = document.getElementById('level');
+  var compressBtn = document.getElementById('compressBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var progressLabel = document.getElementById('progressLabel');
+  var resultBox = document.getElementById('resultBox');
+  var resultTitle = document.getElementById('resultTitle');
+  var resultSub = document.getElementById('resultSub');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (f.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">📄 <span>' + f.name + '</span></div><small style="color:#5c6b7a;">' + fmtBytes(f.size) + '</small></div>';
+    options.style.display = 'block';
+    resultBox.classList.remove('show');
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  var levelSettings = {
+    low:    { scale: 2.0, quality: 0.82 },
+    medium: { scale: 1.4, quality: 0.68 },
+    high:   { scale: 1.0, quality: 0.5 }
+  };
+
+  compressBtn.addEventListener('click', async function () {
+    if (!currentFile) return;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '5%';
+    compressBtn.disabled = true;
+    var originalSize = currentFile.size;
+
+    try {
+      var settings = levelSettings[levelSelect.value];
+      var arrayBuf = await currentFile.arrayBuffer();
+      var pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+      var numPages = pdf.numPages;
+      var outPdf = null;
+
+      for (var i = 1; i <= numPages; i++) {
+        progressLabel.textContent = 'Processing page ' + i + ' of ' + numPages + '…';
+        var page = await pdf.getPage(i);
+        var viewport = page.getViewport({ scale: settings.scale });
+        var canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        var ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        var imgData = canvas.toDataURL('image/jpeg', settings.quality);
+
+        var orientation = viewport.width > viewport.height ? 'l' : 'p';
+        if (!outPdf) {
+          outPdf = new jspdf.jsPDF({ orientation: orientation, unit: 'pt', format: [viewport.width, viewport.height] });
+        } else {
+          outPdf.addPage([viewport.width, viewport.height], orientation);
+        }
+        outPdf.addImage(imgData, 'JPEG', 0, 0, viewport.width, viewport.height);
+        progressFill.style.width = Math.round((i / numPages) * 90) + '%';
+      }
+
+      var outBlob = outPdf.output('blob');
+      resultBlob = outBlob;
+      var newSize = outBlob.size;
+      var saved = originalSize > 0 ? Math.max(0, Math.round((1 - newSize / originalSize) * 100)) : 0;
+
+      resultTitle.textContent = 'Compressed successfully!';
+      resultSub.textContent = fmtBytes(originalSize) + ' → ' + fmtBytes(newSize) + (saved > 0 ? ' (' + saved + '% smaller)' : '');
+
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 300);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    compressBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.pdf$/i, '') + '-compressed.pdf');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI Calculator Online Free — ToolNest</title>
+<meta name="description" content="Calculate your monthly loan EMI, total interest and total payment for free.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / EMI Calculator</div>
+  <div class="tool-header">
+    <h1>🏦 EMI Calculator</h1>
+    <p>Calculate your monthly loan instalment (EMI), total interest and total payable amount.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="field-row">
+      <div class="field">
+        <label>Loan amount</label>
+        <input type="number" id="principal" placeholder="e.g. 500000">
+      </div>
+      <div class="field">
+        <label>Interest rate (% per year)</label>
+        <input type="number" id="rate" placeholder="e.g. 8.5" step="0.01">
+      </div>
+      <div class="field">
+        <label>Loan tenure (years)</label>
+        <input type="number" id="tenure" placeholder="e.g. 5">
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block" id="calcBtn">Calculate EMI</button>
+
+    <div class="calc-result" id="result">
+      <div class="small">Monthly EMI</div>
+      <div class="big" id="emiValue">--</div>
+      <div class="small" id="breakdown" style="margin-top:10px;"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var principal = document.getElementById('principal');
+  var rate = document.getElementById('rate');
+  var tenure = document.getElementById('tenure');
+  var calcBtn = document.getElementById('calcBtn');
+  var result = document.getElementById('result');
+  var emiValue = document.getElementById('emiValue');
+  var breakdown = document.getElementById('breakdown');
+
+  function fmtMoney(n) {
+    return n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  }
+
+  calcBtn.addEventListener('click', function () {
+    var p = parseFloat(principal.value);
+    var annualRate = parseFloat(rate.value);
+    var years = parseFloat(tenure.value);
+    if (!p || !annualRate || !years) { alert('Please fill in all fields.'); return; }
+
+    var r = annualRate / 12 / 100;
+    var n = years * 12;
+    var emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    var totalPayment = emi * n;
+    var totalInterest = totalPayment - p;
+
+    emiValue.textContent = fmtMoney(emi);
+    breakdown.textContent = 'Total Interest: ' + fmtMoney(totalInterest) + '  •  Total Payment: ' + fmtMoney(totalPayment);
+    result.classList.add('show');
+  });
+</script>
+</body>
+</html>

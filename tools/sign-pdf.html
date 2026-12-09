@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign PDF Online Free — ToolNest</title>
+<meta name="description" content="Draw your signature and add it to a PDF for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  #sigPad{
+    width:100%;height:180px;border:1.5px dashed #c9bd9e;border-radius:3px;background:#fff;
+    touch-action:none;cursor:crosshair;
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Sign PDF</div>
+  <div class="tool-header">
+    <h1>✍️ Sign PDF</h1>
+    <p>Draw your signature and place it anywhere on your PDF document.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📄</div>
+      <p><strong>Click to choose a PDF file</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="application/pdf" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="field mt-20">
+        <label>Draw your signature below</label>
+        <canvas id="sigPad"></canvas>
+      </div>
+      <div class="actions-row" style="margin-top:10px;">
+        <button class="btn btn-outline" id="clearSigBtn">Clear Signature</button>
+      </div>
+
+      <div class="field-row mt-20">
+        <div class="field">
+          <label>Apply to page</label>
+          <input type="number" id="pageNum" value="1" min="1">
+        </div>
+        <div class="field">
+          <label>Position</label>
+          <select id="position">
+            <option value="br">Bottom Right</option>
+            <option value="bl">Bottom Left</option>
+            <option value="tr">Top Right</option>
+            <option value="tl">Top Left</option>
+            <option value="center">Center</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Signature width (pt)</label>
+          <input type="number" id="sigWidth" value="150" min="50" max="400">
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="signBtn">Sign PDF</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another File</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Signing document…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Document signed!</h3>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Signed PDF</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Your signature and PDF never leave your device.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var sigPad = document.getElementById('sigPad');
+  var clearSigBtn = document.getElementById('clearSigBtn');
+  var pageNum = document.getElementById('pageNum');
+  var position = document.getElementById('position');
+  var sigWidth = document.getElementById('sigWidth');
+  var signBtn = document.getElementById('signBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (f.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">📄 <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + fmtBytes(f.size) + '</small></div>';
+    options.style.display = 'block';
+    resultBox.classList.remove('show');
+    setTimeout(initPad, 50);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  var ctx, drawing = false, hasSignature = false;
+  function initPad() {
+    var ratio = window.devicePixelRatio || 1;
+    var rect = sigPad.getBoundingClientRect();
+    sigPad.width = rect.width * ratio;
+    sigPad.height = rect.height * ratio;
+    ctx = sigPad.getContext('2d');
+    ctx.scale(ratio, ratio);
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0f2419';
+    hasSignature = false;
+  }
+
+  function getPos(e) {
+    var rect = sigPad.getBoundingClientRect();
+    var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+
+  function start(e) {
+    drawing = true;
+    hasSignature = true;
+    var p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    e.preventDefault();
+  }
+  function move(e) {
+    if (!drawing) return;
+    var p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    e.preventDefault();
+  }
+  function end() { drawing = false; }
+
+  sigPad.addEventListener('mousedown', start);
+  sigPad.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  sigPad.addEventListener('touchstart', start, { passive: false });
+  sigPad.addEventListener('touchmove', move, { passive: false });
+  sigPad.addEventListener('touchend', end);
+
+  clearSigBtn.addEventListener('click', function () {
+    ctx.clearRect(0, 0, sigPad.width, sigPad.height);
+    hasSignature = false;
+  });
+
+  signBtn.addEventListener('click', async function () {
+    if (!currentFile) return;
+    if (!hasSignature) { alert('Please draw your signature first.'); return; }
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '20%';
+    signBtn.disabled = true;
+
+    try {
+      var sigDataUrl = sigPad.toDataURL('image/png');
+      var bytes = await currentFile.arrayBuffer();
+      var pdf = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+      var pages = pdf.getPages();
+      var pNum = Math.min(Math.max(parseInt(pageNum.value) || 1, 1), pages.length);
+      var page = pages[pNum - 1];
+      var { width, height } = page.getSize();
+
+      var sigImage = await pdf.embedPng(sigDataUrl);
+      var targetW = parseInt(sigWidth.value) || 150;
+      var targetH = (sigImage.height / sigImage.width) * targetW;
+      var margin = 40;
+      var x, y;
+      switch (position.value) {
+        case 'br': x = width - targetW - margin; y = margin; break;
+        case 'bl': x = margin; y = margin; break;
+        case 'tr': x = width - targetW - margin; y = height - targetH - margin; break;
+        case 'tl': x = margin; y = height - targetH - margin; break;
+        default: x = (width - targetW) / 2; y = (height - targetH) / 2;
+      }
+
+      page.drawImage(sigImage, { x: x, y: y, width: targetW, height: targetH });
+      progressFill.style.width = '80%';
+
+      var outBytes = await pdf.save();
+      resultBlob = new Blob([outBytes], { type: 'application/pdf' });
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 250);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    signBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.pdf$/i, '') + '-signed.pdf');
+  });
+</script>
+</body>
+</html>

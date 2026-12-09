@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Calculator Online Free — ToolNest</title>
+<meta name="description" content="Add or remove GST / VAT from any amount for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / GST Calculator</div>
+  <div class="tool-header">
+    <h1>🧾 GST Calculator</h1>
+    <p>Add or remove GST / VAT from any amount — works with any tax percentage, in any currency.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="field-row">
+      <div class="field">
+        <label>Amount</label>
+        <input type="number" id="amount" placeholder="e.g. 1000">
+      </div>
+      <div class="field">
+        <label>GST rate (%)</label>
+        <input type="number" id="gstRate" placeholder="e.g. 18" value="18">
+      </div>
+      <div class="field">
+        <label>Calculation type</label>
+        <select id="calcType">
+          <option value="add">Add GST (exclusive → inclusive)</option>
+          <option value="remove">Remove GST (inclusive → exclusive)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block" id="calcBtn">Calculate</button>
+
+    <div class="calc-result" id="result">
+      <div class="small" id="label1">Total amount</div>
+      <div class="big" id="totalVal">--</div>
+      <div class="small" id="breakdown" style="margin-top:10px;"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var amount = document.getElementById('amount');
+  var gstRate = document.getElementById('gstRate');
+  var calcType = document.getElementById('calcType');
+  var calcBtn = document.getElementById('calcBtn');
+  var result = document.getElementById('result');
+  var label1 = document.getElementById('label1');
+  var totalVal = document.getElementById('totalVal');
+  var breakdown = document.getElementById('breakdown');
+
+  function fmt(n) { return n.toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+
+  calcBtn.addEventListener('click', function () {
+    var a = parseFloat(amount.value);
+    var rate = parseFloat(gstRate.value);
+    if (isNaN(a) || isNaN(rate)) { alert('Please fill in amount and GST rate.'); return; }
+
+    var base, gst, total;
+    if (calcType.value === 'add') {
+      base = a;
+      gst = base * (rate / 100);
+      total = base + gst;
+      label1.textContent = 'Total amount (incl. GST)';
+    } else {
+      total = a;
+      base = total / (1 + rate / 100);
+      gst = total - base;
+      label1.textContent = 'Base amount (excl. GST)';
+    }
+
+    totalVal.textContent = fmt(calcType.value === 'add' ? total : base);
+    breakdown.textContent = 'Base: ' + fmt(base) + '  •  GST (' + rate + '%): ' + fmt(gst) + '  •  Total: ' + fmt(total);
+    result.classList.add('show');
+  });
+</script>
+</body>
+</html>

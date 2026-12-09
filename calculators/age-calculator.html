@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator Online Free — ToolNest</title>
+<meta name="description" content="Calculate your exact age in years, months and days from your date of birth, for free.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Age Calculator</div>
+  <div class="tool-header">
+    <h1>🎂 Age Calculator</h1>
+    <p>Find your exact age in years, months and days — down to the day you were born.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="field-row">
+      <div class="field">
+        <label>Date of birth</label>
+        <input type="date" id="dob">
+      </div>
+      <div class="field">
+        <label>Calculate age as of</label>
+        <input type="date" id="asOf">
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block" id="calcBtn">Calculate Age</button>
+
+    <div class="calc-result" id="result">
+      <div class="big" id="ageMain">--</div>
+      <div class="small" id="ageDetail"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var dob = document.getElementById('dob');
+  var asOf = document.getElementById('asOf');
+  var calcBtn = document.getElementById('calcBtn');
+  var result = document.getElementById('result');
+  var ageMain = document.getElementById('ageMain');
+  var ageDetail = document.getElementById('ageDetail');
+
+  asOf.valueAsDate = new Date();
+
+  calcBtn.addEventListener('click', function () {
+    if (!dob.value) { alert('Please enter your date of birth.'); return; }
+    var birth = new Date(dob.value);
+    var ref = asOf.value ? new Date(asOf.value) : new Date();
+    if (birth > ref) { alert('Date of birth must be before the reference date.'); return; }
+
+    var years = ref.getFullYear() - birth.getFullYear();
+    var months = ref.getMonth() - birth.getMonth();
+    var days = ref.getDate() - birth.getDate();
+
+    if (days < 0) {
+      months--;
+      var prevMonth = new Date(ref.getFullYear(), ref.getMonth(), 0);
+      days += prevMonth.getDate();
+    }
+    if (months < 0) { months += 12; years--; }
+
+    var totalDays = Math.floor((ref - birth) / (1000 * 60 * 60 * 24));
+
+    ageMain.textContent = years + ' yrs';
+    ageDetail.textContent = months + ' months, ' + days + ' days  •  Total: ' + totalDays.toLocaleString() + ' days';
+    result.classList.add('show');
+  });
+</script>
+</body>
+</html>

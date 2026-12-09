@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resize Image Online Free — ToolNest</title>
+<meta name="description" content="Resize any image to exact width and height for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#image-tools">Image Tools</a> / Resize Image</div>
+  <div class="tool-header">
+    <h1>📐 Resize Image</h1>
+    <p>Resize any photo to exact pixel dimensions, with optional aspect-ratio lock.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">🖼️</div>
+      <p><strong>Click to choose an image</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="field-row mt-20">
+        <div class="field">
+          <label>Width (px)</label>
+          <input type="number" id="widthInput" min="1">
+        </div>
+        <div class="field">
+          <label>Height (px)</label>
+          <input type="number" id="heightInput" min="1">
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#1c2733;margin-bottom:8px;">
+        <input type="checkbox" id="lockRatio" checked> Lock aspect ratio
+      </label>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="resizeBtn">Resize Image</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another</button>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3 id="resultTitle">Resized!</h3>
+      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e3e7ee;">
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Image</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Resizing happens locally in your browser — nothing is uploaded.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var widthInput = document.getElementById('widthInput');
+  var heightInput = document.getElementById('heightInput');
+  var lockRatio = document.getElementById('lockRatio');
+  var resizeBtn = document.getElementById('resizeBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var resultBox = document.getElementById('resultBox');
+  var resultTitle = document.getElementById('resultTitle');
+  var previewImg = document.getElementById('previewImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null, origRatio = 1, loadedImg = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Please select a JPG, PNG or WebP image.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">🖼️ <span>' + f.name + '</span></div><small style="color:#5c6b7a;">' + fmtBytes(f.size) + '</small></div>';
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        loadedImg = img;
+        origRatio = img.width / img.height;
+        widthInput.value = img.width;
+        heightInput.value = img.height;
+        options.style.display = 'block';
+        resultBox.classList.remove('show');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(f);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  widthInput.addEventListener('input', function () {
+    if (lockRatio.checked && this.value) heightInput.value = Math.round(this.value / origRatio);
+  });
+  heightInput.addEventListener('input', function () {
+    if (lockRatio.checked && this.value) widthInput.value = Math.round(this.value * origRatio);
+  });
+
+  resizeBtn.addEventListener('click', function () {
+    if (!loadedImg) return;
+    var w = parseInt(widthInput.value), h = parseInt(heightInput.value);
+    if (!w || !h || w < 1 || h < 1) { alert('Please enter valid width and height.'); return; }
+    resizeBtn.disabled = true;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(loadedImg, 0, 0, w, h);
+
+    var mime = currentFile.type === 'image/png' ? 'image/png' : (currentFile.type === 'image/webp' ? 'image/webp' : 'image/jpeg');
+    canvas.toBlob(function (blob) {
+      resultBlob = blob;
+      resultTitle.textContent = 'Resized to ' + w + ' × ' + h + ' px!';
+      previewImg.src = URL.createObjectURL(blob);
+      resultBox.classList.add('show');
+      resizeBtn.disabled = false;
+    }, mime, 0.92);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.[^.]+$/, '') + '-resized.' + (currentFile.type.split('/')[1] || 'jpg'));
+  });
+</script>
+</body>
+</html>

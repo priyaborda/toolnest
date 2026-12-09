@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge PDF Online Free — ToolNest</title>
+<meta name="description" content="Combine multiple PDF files into one single PDF for free, right in your browser. No upload, no signup.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Merge PDF</div>
+  <div class="tool-header">
+    <h1>🧩 Merge PDF</h1>
+    <p>Combine two or more PDF files into a single document — in the order you choose. 100% free and processed privately in your browser.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📄</div>
+      <p><strong>Click to choose PDF files</strong> or drag &amp; drop here</p>
+      <p>You can select multiple files at once</p>
+      <input type="file" id="fileInput" accept="application/pdf" multiple hidden>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="actions-row" id="actionsRow" style="display:none;">
+      <button class="btn btn-gold" id="mergeBtn">Merge PDFs</button>
+      <button class="btn btn-outline" id="clearBtn">Clear All</button>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Merging your files…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Your merged PDF is ready!</h3>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Merged PDF</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Files are merged locally in your browser using JavaScript — nothing is ever uploaded to a server.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  var files = [];
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileList = document.getElementById('fileList');
+  var actionsRow = document.getElementById('actionsRow');
+  var mergeBtn = document.getElementById('mergeBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var mergedBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    addFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function () { addFiles(this.files); fileInput.value = ''; });
+
+  function addFiles(list) {
+    Array.prototype.forEach.call(list, function (f) {
+      if (f.type === 'application/pdf') files.push(f);
+    });
+    renderList();
+  }
+
+  function renderList() {
+    fileList.innerHTML = '';
+    files.forEach(function (f, i) {
+      var item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML = '<div class="fi-name">📄 <span>' + f.name + '</span></div>' +
+        '<div><small style="color:#5c6b7a;">' + fmtBytes(f.size) + '</small> <button data-i="' + i + '">✕</button></div>';
+      fileList.appendChild(item);
+    });
+    fileList.querySelectorAll('button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        files.splice(parseInt(this.getAttribute('data-i')), 1);
+        renderList();
+      });
+    });
+    actionsRow.style.display = files.length >= 1 ? 'flex' : 'none';
+    resultBox.classList.remove('show');
+  }
+
+  clearBtn.addEventListener('click', function () { files = []; renderList(); });
+
+  mergeBtn.addEventListener('click', async function () {
+    if (files.length < 2) { alert('Please add at least 2 PDF files to merge.'); return; }
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '10%';
+    mergeBtn.disabled = true;
+
+    try {
+      var mergedPdf = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < files.length; i++) {
+        var bytes = await files[i].arrayBuffer();
+        var srcPdf = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        var pages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
+        pages.forEach(function (p) { mergedPdf.addPage(p); });
+        progressFill.style.width = Math.round(((i + 1) / files.length) * 90) + '%';
+      }
+      var mergedBytes = await mergedPdf.save();
+      mergedBlob = new Blob([mergedBytes], { type: 'application/pdf' });
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 300);
+    } catch (err) {
+      alert('Something went wrong while merging: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    mergeBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (mergedBlob) downloadBlob(mergedBlob, 'merged.pdf');
+  });
+</script>
+</body>
+</html>
