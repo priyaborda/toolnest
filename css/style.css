@@ -811,6 +811,19 @@ body{overflow-x:hidden;}
   color:#80897e;
   letter-spacing:.03em;
 }
+.footer-legal-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px 22px;
+  margin-bottom:14px;
+}
+.footer-legal-links a{
+  color:#aab5a9;
+  font-size:12.5px;
+  transition:.15s;
+}
+.footer-legal-links a:hover{color:var(--brass-light);}
 
 /* ===== Misc utility ===== */
 .text-center{text-align:center;}
