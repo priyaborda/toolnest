@@ -652,14 +652,14 @@ body{overflow-x:hidden;}
 
 /* ===== Tool extras: how-to, about, FAQ, related ===== */
 .extra-section{
-  max-width:760px;
-  margin:48px auto 0;
+  margin:48px 0 0;
 }
 .extra-section h2{
   font-size:22px;
   margin-bottom:16px;
 }
 .extra-section>p{
+  max-width:760px;
   color:var(--muted);
   font-size:15px;
   line-height:1.7;
@@ -671,30 +671,36 @@ body{overflow-x:hidden;}
   counter-reset:step;
   display:flex;
   flex-direction:column;
-  gap:18px;
+  gap:22px;
+  max-width:760px;
 }
 .steps-list li{
   counter-increment:step;
-  display:flex;
-  gap:16px;
-  align-items:flex-start;
+  display:grid;
+  grid-template-columns:36px 1fr;
+  column-gap:16px;
+  row-gap:3px;
 }
 .steps-list li::before{
   content:counter(step);
-  flex:none;
-  width:32px;height:32px;
+  grid-column:1;
+  grid-row:1/3;
+  align-self:start;
+  width:34px;height:34px;
   border-radius:50%;
-  background:var(--forest);
+  background:linear-gradient(145deg,var(--forest-light),var(--forest) 60%,var(--ink));
   color:#fff;
-  font-weight:700;
+  font-weight:600;
   font-size:14px;
   display:flex;align-items:center;justify-content:center;
-  font-family:'Inter',sans-serif;
+  font-family:'Fraunces',serif;
+  box-shadow:0 0 0 3px var(--brass-pale),0 2px 6px rgba(15,36,25,0.25);
 }
-.steps-list strong{display:block;margin-bottom:3px;color:var(--text);}
-.steps-list span{color:var(--muted);font-size:14.5px;line-height:1.6;}
+.steps-list strong{grid-column:2;display:block;color:var(--text);font-size:15.5px;}
+.steps-list span{grid-column:2;color:var(--muted);font-size:14.5px;line-height:1.6;}
 
 .faq-item{
+  max-width:760px;
   border-bottom:1px solid var(--border);
 }
 .faq-item:first-child{border-top:1px solid var(--border);}
@@ -710,49 +716,81 @@ body{overflow-x:hidden;}
   color:var(--text);
   padding:16px 28px 16px 0;
   position:relative;
+  transition:color .2s;
 }
 .faq-q::after{
   content:'+';
   position:absolute;
   right:4px;top:50%;
-  transform:translateY(-50%);
+  transform:translateY(-50%) rotate(0deg);
   font-size:20px;
   color:var(--brass);
   font-weight:400;
+  transition:transform .3s ease;
 }
-.faq-item.open .faq-q::after{content:'\2212';}
+.faq-item.open .faq-q{color:var(--forest);}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(135deg);}
 .faq-a{
-  display:none;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
   color:var(--muted);
   font-size:14.5px;
   line-height:1.7;
-  padding:0 28px 18px 0;
+  padding:0 28px 0 0;
+  transition:max-height .35s ease, opacity .3s ease, padding-bottom .35s ease;
 }
-.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-a{max-height:400px;opacity:1;padding:0 28px 18px 0;}
 
 .related-tools-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
-  gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:18px;
 }
 .related-tools-grid a{
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
   background:var(--card);
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:14px 16px;
-  font-size:14px;
+  padding:18px 20px;
+  font-family:'Fraunces',serif;
+  font-size:15.5px;
   font-weight:600;
   color:var(--text);
-  text-align:center;
-  transition:.2s;
+  text-align:left;
+  box-shadow:var(--shadow);
+  transition:.25s;
+  position:relative;
+  overflow:hidden;
+}
+.related-tools-grid a::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:3px;
+  background:var(--brass-light);
+  transform:scaleY(0);
+  transition:.25s;
+  transform-origin:top;
+}
+.related-tools-grid a::after{
+  content:'\2192';
+  flex:none;
+  color:var(--brass);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  transition:.25s;
 }
 .related-tools-grid a:hover{
-  border-color:var(--brass-light);
-  color:var(--brass);
+  border-color:var(--forest-light);
   box-shadow:var(--shadow-hover);
-  transform:translateY(-2px);
+  transform:translateY(-4px);
 }
+.related-tools-grid a:hover::before{transform:scaleY(1);}
+.related-tools-grid a:hover::after{transform:translateX(4px);}
 
 /* ===== Footer ===== */
 .site-footer{

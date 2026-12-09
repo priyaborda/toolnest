@@ -56,8 +56,16 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!q) return;
     q.setAttribute('aria-expanded', 'false');
     q.addEventListener('click', function () {
-      var isOpen = item.classList.toggle('open');
-      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      var wasOpen = item.classList.contains('open');
+      faqItems.forEach(function (other) {
+        other.classList.remove('open');
+        var oq = other.querySelector('.faq-q');
+        if (oq) oq.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 });
