@@ -115,6 +115,23 @@
           <a href="../pages/calculators.html" class="mega-viewall">View all Calculators &rarr;</a>
         </div>
       </div>
+      <div class="nav-group">
+        <a href="../pages/shipping-label.html" class="nav-trigger">Shipping Label</a>
+        <div class="mega-panel">
+          <div class="mega-panel-grid">
+            <a href="../tools/shipping-label-crop.html?platform=meesho">Meesho</a>
+            <a href="../tools/shipping-label-crop.html?platform=flipkart">Flipkart</a>
+            <a href="../tools/shipping-label-crop.html?platform=amazon">Amazon</a>
+            <a href="../tools/shipping-label-crop.html?platform=myntra">Myntra</a>
+            <a href="../tools/shipping-label-crop.html?platform=snapdeal">Snapdeal</a>
+            <a href="../tools/shipping-label-crop.html?platform=jiomart">JioMart</a>
+            <a href="../tools/shipping-label-crop.html?platform=citymall">Citymall</a>
+            <a href="../tools/shipping-label-crop.html?platform=shiprocket">Shiprocket</a>
+            <a href="../tools/shipping-label-crop.html">Any Label</a>
+          </div>
+          <a href="../pages/shipping-label.html" class="mega-viewall">View all Shipping Label &rarr;</a>
+        </div>
+      </div>
     <a href="../pages/about.html">About</a>
     </nav>
     <button class="nav-toggle" aria-label="Menu">&#9776;</button>
@@ -122,7 +139,7 @@
 </header>
 
 <main class="container" id="main-content">
-  <div class="breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep">/</span><a href="../pages/other-tools.html">Other Tools</a><span class="crumb-sep">/</span><span class="crumb-current">Shipping Label Crop</span></div>
+  <div class="breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep">/</span><a href="../pages/shipping-label.html">Shipping Label</a><span class="crumb-sep">/</span><span class="crumb-current">Shipping Label Crop</span></div>
   <div class="tool-header">
     <h1>🏷️ Shipping Label Crop</h1>
     <p>Upload your order screenshot or invoice and crop out just the shipping label, with aspect-ratio presets for popular platforms.</p>
@@ -136,15 +153,15 @@
     </div>
 
     <div class="platform-grid" id="platformGrid">
-      <button type="button" class="platform-btn" data-ratio="0.667">Meesho</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">Flipkart</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">Amazon</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">Myntra</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">Snapdeal</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">JioMart</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">Citymall</button>
-      <button type="button" class="platform-btn" data-ratio="0.667">Shiprocket</button>
-      <button type="button" class="platform-btn active" data-ratio="0">Any Label</button>
+      <button type="button" class="platform-btn" data-platform="meesho" data-ratio="0.667">Meesho</button>
+      <button type="button" class="platform-btn" data-platform="flipkart" data-ratio="0.667">Flipkart</button>
+      <button type="button" class="platform-btn" data-platform="amazon" data-ratio="0.667">Amazon</button>
+      <button type="button" class="platform-btn" data-platform="myntra" data-ratio="0.667">Myntra</button>
+      <button type="button" class="platform-btn" data-platform="snapdeal" data-ratio="0.667">Snapdeal</button>
+      <button type="button" class="platform-btn" data-platform="jiomart" data-ratio="0.667">JioMart</button>
+      <button type="button" class="platform-btn" data-platform="citymall" data-ratio="0.667">Citymall</button>
+      <button type="button" class="platform-btn" data-platform="shiprocket" data-ratio="0.667">Shiprocket</button>
+      <button type="button" class="platform-btn active" data-platform="any-label" data-ratio="0">Any Label</button>
     </div>
     <p class="note" style="text-align:center;">Platform presets lock the crop box to the standard 4&times;6 label ratio — pick "Any Label" for a free-form crop.</p>
 
@@ -315,16 +332,24 @@
   var aspectRatio = 0;
   var activePlatform = 'Any Label';
 
+  function selectPlatform(btn) {
+    platformButtons.forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    aspectRatio = parseFloat(btn.getAttribute('data-ratio')) || 0;
+    activePlatform = btn.textContent;
+    sel = null;
+    selection.style.display = 'none';
+  }
+
   platformButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      platformButtons.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      aspectRatio = parseFloat(btn.getAttribute('data-ratio')) || 0;
-      activePlatform = btn.textContent;
-      sel = null;
-      selection.style.display = 'none';
-    });
+    btn.addEventListener('click', function () { selectPlatform(btn); });
   });
+
+  var requestedPlatform = new URLSearchParams(window.location.search).get('platform');
+  if (requestedPlatform) {
+    var matchBtn = platformGrid.querySelector('[data-platform="' + requestedPlatform + '"]');
+    if (matchBtn) selectPlatform(matchBtn);
+  }
 
   dropzone.addEventListener('click', function () { fileInput.click(); });
   dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
