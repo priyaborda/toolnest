@@ -50,12 +50,15 @@ a{color:inherit;text-decoration:none;}
 img{max-width:100%;}
 .container{
   width:100%;
+  max-width:1280px;
   margin:0 auto;
   padding:0 56px;
 }
 @media (max-width:760px){
   .container{padding:0 20px;}
 }
+html{overflow-x:hidden;}
+body{overflow-x:hidden;}
 
 /* ===== Header ===== */
 .site-header{
@@ -150,9 +153,9 @@ img{max-width:100%;}
   display:none;
   position:absolute;
   top:calc(100% + 14px);
-  left:50%;
-  transform:translateX(-50%);
+  left:0;
   min-width:320px;
+  max-width:min(480px, calc(100vw - 32px));
   background:var(--card);
   border:1px solid var(--border);
   border-radius:6px;
@@ -160,6 +163,7 @@ img{max-width:100%;}
   padding:18px;
   z-index:1200;
 }
+.nav-group:last-child .mega-panel{left:auto;right:0;}
 .mega-panel-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -600,18 +604,33 @@ img{max-width:100%;}
 }
 .footer-grid{
   display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
   gap:30px;
   margin-bottom:34px;
 }
 @media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
-.footer-grid h4{
-  color:#f6f1e4;font-size:13px;margin-bottom:14px;
-  text-transform:uppercase;letter-spacing:.08em;font-family:'Inter',sans-serif;font-weight:600;
+.footer-grid>div{
+  padding-right:30px;
+  border-right:1px solid rgba(201,154,74,0.14);
 }
-.footer-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;}
-.footer-grid a{font-size:13.5px;color:#aab5a9;}
-.footer-grid a:hover{color:var(--brass-light);}
+.footer-grid>div:last-child{border-right:none;padding-right:0;}
+@media (max-width:760px){
+  .footer-grid>div{border-right:none;padding-right:0;}
+}
+.footer-brand{max-width:280px;}
+.footer-brand p{font-size:13px;line-height:1.6;color:#9aa69a;margin-top:12px;}
+.footer-grid h4{
+  color:#f6f1e4;font-size:12.5px;margin:0 0 16px;
+  text-transform:uppercase;letter-spacing:.1em;font-family:'Inter',sans-serif;font-weight:600;
+  position:relative;padding-bottom:10px;
+}
+.footer-grid h4::after{
+  content:'';position:absolute;left:0;bottom:0;width:26px;height:2px;
+  background:var(--brass-light);
+}
+.footer-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;}
+.footer-grid a{font-size:13.5px;color:#aab5a9;transition:.15s;}
+.footer-grid a:hover{color:var(--brass-light);padding-left:3px;}
 .footer-bottom{
   border-top:1px solid rgba(201,154,74,0.18);
   padding-top:20px;
