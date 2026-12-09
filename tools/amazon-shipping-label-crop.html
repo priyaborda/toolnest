@@ -26,16 +26,6 @@
     cursor:move;display:none;
   }
   .stage-wrap{text-align:center;}
-  .platform-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:18px 0;
-  }
-  .platform-btn{
-    background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px 8px;
-    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);text-align:center;transition:.15s;
-    display:block;text-decoration:none;
-  }
-  a.platform-btn:hover{border-color:var(--gold);}
-  .platform-btn.active{background:var(--gold,#a9792f);border-color:var(--gold,#a9792f);color:#fff;cursor:default;}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 </head>
@@ -152,19 +142,6 @@
       <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
     </div>
 
-    <div class="platform-grid">
-      <a class="platform-btn" href="meesho-shipping-label-crop.html">Meesho</a>
-      <a class="platform-btn" href="flipkart-shipping-label-crop.html">Flipkart</a>
-      <span class="platform-btn active">Amazon</span>
-      <a class="platform-btn" href="myntra-shipping-label-crop.html">Myntra</a>
-      <a class="platform-btn" href="snapdeal-shipping-label-crop.html">Snapdeal</a>
-      <a class="platform-btn" href="jiomart-shipping-label-crop.html">JioMart</a>
-      <a class="platform-btn" href="citymall-shipping-label-crop.html">Citymall</a>
-      <a class="platform-btn" href="shiprocket-shipping-label-crop.html">Shiprocket</a>
-      <a class="platform-btn" href="shipping-label-crop.html">Any Label</a>
-    </div>
-    <p class="note" style="text-align:center;">This page is locked to the standard 4&times;6 label ratio for Amazon. Need a different platform or a free-form crop? Pick it above.</p>
-
     <div class="stage-wrap" id="stageWrap" style="display:none;">
       <div id="cropStage">
         <img id="cropImg">
@@ -229,6 +206,8 @@
       <a class="tool-card" href="../tools/crop-image.html"><div class="tool-icon" aria-hidden="true">&#9986;&#65039;</div><h3>Crop Image</h3><p>Crop any image to the perfect frame.</p></a>
       <a class="tool-card" href="../tools/pdf-to-jpg.html"><div class="tool-icon" aria-hidden="true">&#128444;&#65039;</div><h3>PDF to JPG</h3><p>Convert every PDF page into a JPG image.</p></a>
       <a class="tool-card" href="../tools/barcode-generator.html"><div class="tool-icon" aria-hidden="true">&#128230;</div><h3>Barcode Generator</h3><p>Create printable barcodes for product labels.</p></a>
+      <a class="tool-card" href="../tools/compress-image.html"><div class="tool-icon" aria-hidden="true">&#128201;</div><h3>Compress Image</h3><p>Reduce JPG / PNG file size in seconds.</p></a>
+      <a class="tool-card" href="../tools/resize-image.html"><div class="tool-icon" aria-hidden="true">&#128208;</div><h3>Resize Image</h3><p>Resize images to exact dimensions.</p></a>
     </div>
   </section>
 </main>
