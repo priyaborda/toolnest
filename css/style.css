@@ -420,6 +420,7 @@ body{overflow-x:hidden;}
   font-size:13px;
   letter-spacing:.02em;
   color:var(--muted);
+  margin-top:28px;
   margin-bottom:26px;
   padding-bottom:14px;
   border-bottom:1px solid var(--border);
