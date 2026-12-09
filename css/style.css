@@ -658,6 +658,13 @@ body{overflow-x:hidden;}
   font-size:22px;
   margin-bottom:16px;
 }
+.extra-section:has(> .steps-list) h2,
+.extra-section:has(> p) h2,
+.extra-section:has(> .faq-item) h2{
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+}
 .extra-section>p{
   max-width:760px;
   margin-left:auto;
