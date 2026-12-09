@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Word Online Free — ToolNest</title>
+<meta name="description" content="Extract text from a PDF and convert it into an editable Word (.docx) document, free.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / PDF to Word</div>
+  <div class="tool-header">
+    <h1>📝 PDF to Word</h1>
+    <p>Extract the text from your PDF into an editable Word (.docx) document.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📄</div>
+      <p><strong>Click to choose a PDF file</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="application/pdf" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="actions-row mt-20">
+        <button class="btn btn-gold" id="convertBtn">Convert to Word</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another File</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Extracting text…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Converted successfully!</h3>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Word Document</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Your PDF is processed locally in your browser — nothing is uploaded. Note: this extracts text only — original layout, images and tables are not preserved.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (f.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">📄 <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + fmtBytes(f.size) + '</small></div>';
+    options.style.display = 'block';
+    resultBox.classList.remove('show');
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  convertBtn.addEventListener('click', async function () {
+    if (!currentFile) return;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '15%';
+    convertBtn.disabled = true;
+
+    try {
+      var bytes = await currentFile.arrayBuffer();
+      var pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      var paragraphs = [];
+
+      for (var i = 1; i <= pdf.numPages; i++) {
+        var page = await pdf.getPage(i);
+        var textContent = await page.getTextContent();
+        var lines = {};
+        textContent.items.forEach(function (item) {
+          var y = Math.round(item.transform[5]);
+          if (!lines[y]) lines[y] = [];
+          lines[y].push(item.str);
+        });
+        var sortedY = Object.keys(lines).map(Number).sort(function (a, b) { return b - a; });
+        sortedY.forEach(function (y) {
+          var lineText = lines[y].join(' ').trim();
+          if (lineText) {
+            paragraphs.push(new docx.Paragraph({ children: [new docx.TextRun(lineText)] }));
+          }
+        });
+        if (i < pdf.numPages) {
+          paragraphs.push(new docx.Paragraph({ children: [], pageBreakBefore: false }));
+        }
+        progressFill.style.width = Math.round((i / pdf.numPages) * 70 + 15) + '%';
+      }
+
+      if (paragraphs.length === 0) {
+        paragraphs.push(new docx.Paragraph({ children: [new docx.TextRun('(No extractable text found in this PDF — it may be a scanned image.)')] }));
+      }
+
+      var doc = new docx.Document({
+        sections: [{ properties: {}, children: paragraphs }]
+      });
+
+      resultBlob = await docx.Packer.toBlob(doc);
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 250);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    convertBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.pdf$/i, '') + '.docx');
+  });
+</script>
+</body>
+</html>

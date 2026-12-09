@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upscale Image Online Free — ToolNest</title>
+<meta name="description" content="Enlarge your image 2x or 4x with sharpening, free and in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#image-tools">Image Tools</a> / Upscale Image</div>
+  <div class="tool-header">
+    <h1>🔍 Upscale Image</h1>
+    <p>Enlarge your photo 2x or 4x with smooth interpolation and sharpening.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">🖼️</div>
+      <p><strong>Click to choose an image</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="options" style="display:none;">
+      <div class="field-row mt-20">
+        <div class="field">
+          <label>Scale factor</label>
+          <select id="scale">
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sharpening</label>
+          <select id="sharpen">
+            <option value="1">Normal</option>
+            <option value="2">Strong</option>
+            <option value="0">None</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="upscaleBtn">Upscale Image</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Upscaling…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Upscaled!</h3>
+      <div id="resultInfo" style="color:#6b6a5c;font-size:14px;margin-bottom:10px;"></div>
+      <img id="previewImg" style="max-width:260px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e5ddc9;">
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Upscaled Image</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Processed locally in your browser. Note: this is a quick sharpened enlargement, not an AI super-resolution model — it works best on modest scale increases.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var options = document.getElementById('options');
+  var scaleSel = document.getElementById('scale');
+  var sharpenSel = document.getElementById('sharpen');
+  var upscaleBtn = document.getElementById('upscaleBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var resultInfo = document.getElementById('resultInfo');
+  var previewImg = document.getElementById('previewImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null, naturalImg = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Please select a JPG, PNG or WebP image.'); return; }
+    currentFile = f;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        naturalImg = img;
+        fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">🖼️ <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + img.width + '×' + img.height + 'px — ' + fmtBytes(f.size) + '</small></div>';
+        options.style.display = 'block';
+        resultBox.classList.remove('show');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(f);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; options.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  function applySharpen(ctx, w, h, amount) {
+    if (amount <= 0) return;
+    var imgData = ctx.getImageData(0, 0, w, h);
+    var src = imgData.data;
+    var copy = new Uint8ClampedArray(src);
+    var kernel = [0, -1, 0, -1, 5, -1, 0, -1, 0];
+    var strength = amount;
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        for (var c = 0; c < 3; c++) {
+          var sum = 0, k = 0;
+          for (var ky = -1; ky <= 1; ky++) {
+            for (var kx = -1; kx <= 1; kx++) {
+              var idx = ((y + ky) * w + (x + kx)) * 4 + c;
+              sum += copy[idx] * kernel[k];
+              k++;
+            }
+          }
+          var orig = copy[(y * w + x) * 4 + c];
+          var sharpened = orig + (sum - orig) * strength * 0.3;
+          src[(y * w + x) * 4 + c] = Math.max(0, Math.min(255, sharpened));
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  upscaleBtn.addEventListener('click', function () {
+    if (!naturalImg) return;
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '30%';
+    upscaleBtn.disabled = true;
+
+    setTimeout(function () {
+      try {
+        var scale = parseInt(scaleSel.value);
+        var sharpenAmt = parseFloat(sharpenSel.value);
+        var newW = naturalImg.width * scale;
+        var newH = naturalImg.height * scale;
+
+        var canvas = document.createElement('canvas');
+        canvas.width = newW;
+        canvas.height = newH;
+        var ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        if (scale === 4) {
+          var midCanvas = document.createElement('canvas');
+          midCanvas.width = naturalImg.width * 2;
+          midCanvas.height = naturalImg.height * 2;
+          var midCtx = midCanvas.getContext('2d');
+          midCtx.imageSmoothingEnabled = true;
+          midCtx.imageSmoothingQuality = 'high';
+          midCtx.drawImage(naturalImg, 0, 0, midCanvas.width, midCanvas.height);
+          ctx.drawImage(midCanvas, 0, 0, newW, newH);
+        } else {
+          ctx.drawImage(naturalImg, 0, 0, newW, newH);
+        }
+
+        progressFill.style.width = '70%';
+        applySharpen(ctx, newW, newH, sharpenAmt);
+
+        var mime = currentFile.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        canvas.toBlob(function (blob) {
+          resultBlob = blob;
+          previewImg.src = URL.createObjectURL(blob);
+          resultInfo.textContent = naturalImg.width + '×' + naturalImg.height + ' → ' + newW + '×' + newH + ' (' + fmtBytes(blob.size) + ')';
+          progressFill.style.width = '100%';
+          setTimeout(function () {
+            progressWrap.style.display = 'none';
+            resultBox.classList.add('show');
+          }, 200);
+          upscaleBtn.disabled = false;
+        }, mime, 0.92);
+      } catch (err) {
+        alert('Something went wrong: ' + err.message);
+        progressWrap.style.display = 'none';
+        upscaleBtn.disabled = false;
+      }
+    }, 50);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.[^.]+$/, '') + '-upscaled.' + (currentFile.type === 'image/png' ? 'png' : 'jpg'));
+  });
+</script>
+</body>
+</html>

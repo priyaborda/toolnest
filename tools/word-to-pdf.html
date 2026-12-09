@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word to PDF Online Free — ToolNest</title>
+<meta name="description" content="Convert Word documents (.docx) to PDF for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  #docPreview{
+    background:#fff;border:1px solid var(--border);border-radius:4px;padding:30px;
+    max-height:400px;overflow-y:auto;font-family:Georgia,serif;line-height:1.6;color:#211f16;
+  }
+  #docPreview img{max-width:100%;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Word to PDF</div>
+  <div class="tool-header">
+    <h1>📝 Word to PDF</h1>
+    <p>Convert your .docx Word document into a PDF file, instantly in your browser.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📝</div>
+      <p><strong>Click to choose a .docx file</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div id="previewWrap" style="display:none;">
+      <h3 style="margin:20px 0 10px;font-family:'Fraunces',serif;">Preview</h3>
+      <div id="docPreview"></div>
+      <div class="actions-row">
+        <button class="btn btn-gold" id="convertBtn">Convert to PDF</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another File</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Converting to PDF…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Converted successfully!</h3>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download PDF</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Your document is converted locally in your browser — nothing is uploaded. Note: complex layouts, tables and images may not be pixel-perfect.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var previewWrap = document.getElementById('previewWrap');
+  var docPreview = document.getElementById('docPreview');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  function handleFile(f) {
+    if (!/\.docx$/i.test(f.name)) { alert('Please select a .docx file.'); return; }
+    currentFile = f;
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">📝 <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + fmtBytes(f.size) + '</small></div>';
+    resultBox.classList.remove('show');
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      mammoth.convertToHtml({ arrayBuffer: e.target.result }).then(function (result) {
+        docPreview.innerHTML = result.value;
+        previewWrap.style.display = 'block';
+      }).catch(function (err) {
+        alert('Could not read this document: ' + err.message);
+      });
+    };
+    reader.readAsArrayBuffer(f);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; previewWrap.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  convertBtn.addEventListener('click', async function () {
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '30%';
+    convertBtn.disabled = true;
+
+    try {
+      var canvas = await html2canvas(docPreview, { scale: 2, backgroundColor: '#ffffff' });
+      progressFill.style.width = '70%';
+
+      var imgData = canvas.toDataURL('image/jpeg', 0.95);
+      var pdf = new jspdf.jsPDF('p', 'pt', 'a4');
+      var pageWidth = pdf.internal.pageSize.getWidth();
+      var pageHeight = pdf.internal.pageSize.getHeight();
+      var imgWidth = pageWidth;
+      var imgHeight = (canvas.height * imgWidth) / canvas.width;
+      var heightLeft = imgHeight;
+      var position = 0;
+
+      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      resultBlob = pdf.output('blob');
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 250);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    convertBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.docx$/i, '') + '.pdf');
+  });
+</script>
+</body>
+</html>
