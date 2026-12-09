@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare PDF Online Free — ToolNest</title>
+<meta name="description" content="Compare two PDF files and highlight text differences, free and in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}}
+  #diffResult{background:#fff;border:1px solid var(--border);border-radius:4px;padding:20px;max-height:500px;overflow:auto;font-family:'Courier New',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;}
+  .diff-added{background:#d4f4dd;color:#1e5c2f;}
+  .diff-removed{background:#fbdede;color:#8c2b20;text-decoration:line-through;}
+  .diff-same{color:#555;}
+  .diff-line{display:block;padding:2px 6px;border-radius:2px;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Compare PDF</div>
+  <div class="tool-header">
+    <h1>🔍 Compare PDF</h1>
+    <p>Upload two PDFs and see the text differences between them, line by line.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="two-col">
+      <div>
+        <div class="dropzone" id="dropzoneA">
+          <div class="dz-icon">📄</div>
+          <p><strong>PDF A</strong> — click or drop here</p>
+          <input type="file" id="fileInputA" accept="application/pdf" hidden>
+        </div>
+        <div id="fileInfoA" class="file-list"></div>
+      </div>
+      <div>
+        <div class="dropzone" id="dropzoneB">
+          <div class="dz-icon">📄</div>
+          <p><strong>PDF B</strong> — click or drop here</p>
+          <input type="file" id="fileInputB" accept="application/pdf" hidden>
+        </div>
+        <div id="fileInfoB" class="file-list"></div>
+      </div>
+    </div>
+
+    <div class="actions-row mt-20">
+      <button class="btn btn-gold" id="compareBtn">Compare PDFs</button>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Comparing text…</div>
+    </div>
+
+    <div id="resultWrap" style="display:none;">
+      <h3 style="margin:20px 0 10px;font-family:'Fraunces',serif;">Differences <small style="font-weight:400;color:#6b6a5c;">(red = removed from A, green = added in B)</small></h3>
+      <div id="diffResult"></div>
+    </div>
+
+    <p class="note">🔒 Privacy: Both PDFs are compared locally in your browser — nothing is uploaded.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  function setupDrop(dzId, inputId, infoId, onFile) {
+    var dz = document.getElementById(dzId);
+    var input = document.getElementById(inputId);
+    var info = document.getElementById(infoId);
+    dz.addEventListener('click', function () { input.click(); });
+    dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', function () { dz.classList.remove('dragover'); });
+    dz.addEventListener('drop', function (e) {
+      e.preventDefault(); dz.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]);
+    });
+    input.addEventListener('change', function () {
+      if (this.files[0]) handle(this.files[0]);
+      this.value = '';
+    });
+    function handle(f) {
+      if (f.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
+      info.innerHTML = '<div class="file-item"><div class="fi-name">📄 <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + fmtBytes(f.size) + '</small></div>';
+      onFile(f);
+    }
+  }
+
+  var fileA = null, fileB = null;
+  setupDrop('dropzoneA', 'fileInputA', 'fileInfoA', function (f) { fileA = f; });
+  setupDrop('dropzoneB', 'fileInputB', 'fileInfoB', function (f) { fileB = f; });
+
+  var compareBtn = document.getElementById('compareBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultWrap = document.getElementById('resultWrap');
+  var diffResult = document.getElementById('diffResult');
+
+  async function extractLines(file) {
+    var bytes = await file.arrayBuffer();
+    var pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+    var lines = [];
+    for (var i = 1; i <= pdf.numPages; i++) {
+      var page = await pdf.getPage(i);
+      var textContent = await page.getTextContent();
+      var byY = {};
+      textContent.items.forEach(function (item) {
+        var y = Math.round(item.transform[5]);
+        if (!byY[y]) byY[y] = [];
+        byY[y].push(item.str);
+      });
+      var sortedY = Object.keys(byY).map(Number).sort(function (a, b) { return b - a; });
+      sortedY.forEach(function (y) {
+        var t = byY[y].join(' ').trim();
+        if (t) lines.push(t);
+      });
+    }
+    return lines;
+  }
+
+  function diffLines(a, b) {
+    var n = a.length, m = b.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) dp.push(new Array(m + 1).fill(0));
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var result = [];
+    var i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { result.push({ type: 'same', text: a[i] }); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { result.push({ type: 'removed', text: a[i] }); i++; }
+      else { result.push({ type: 'added', text: b[j] }); j++; }
+    }
+    while (i < n) { result.push({ type: 'removed', text: a[i] }); i++; }
+    while (j < m) { result.push({ type: 'added', text: b[j] }); j++; }
+    return result;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  compareBtn.addEventListener('click', async function () {
+    if (!fileA || !fileB) { alert('Please choose both PDF A and PDF B.'); return; }
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '20%';
+    resultWrap.style.display = 'none';
+    compareBtn.disabled = true;
+
+    try {
+      var linesA = await extractLines(fileA);
+      progressFill.style.width = '50%';
+      var linesB = await extractLines(fileB);
+      progressFill.style.width = '75%';
+
+      var diff = diffLines(linesA, linesB);
+      var html = diff.map(function (d) {
+        var cls = d.type === 'added' ? 'diff-added' : d.type === 'removed' ? 'diff-removed' : 'diff-same';
+        return '<span class="diff-line ' + cls + '">' + escapeHtml(d.text) + '</span>';
+      }).join('');
+
+      diffResult.innerHTML = html || '<p>No text could be extracted from one or both PDFs.</p>';
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultWrap.style.display = 'block';
+      }, 200);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    compareBtn.disabled = false;
+  });
+</script>
+</body>
+</html>

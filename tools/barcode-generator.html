@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barcode Generator Online Free — ToolNest</title>
+<meta name="description" content="Generate printable barcodes (CODE128, EAN-13, UPC and more) for free — great for online sellers.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  #barcodeStage{background:#fff;border:1px solid var(--border);border-radius:4px;padding:30px;text-align:center;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#other-tools">Other Tools</a> / Barcode Generator</div>
+  <div class="tool-header">
+    <h1>📦 Barcode Generator</h1>
+    <p>Create printable barcodes for products, inventory or shipping labels — perfect for online sellers.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="field-row">
+      <div class="field" style="flex:2;">
+        <label>Barcode value</label>
+        <input type="text" id="value" placeholder="e.g. 123456789012" value="123456789012">
+      </div>
+      <div class="field">
+        <label>Format</label>
+        <select id="format">
+          <option value="CODE128">CODE128</option>
+          <option value="EAN13">EAN-13</option>
+          <option value="UPC">UPC-A</option>
+          <option value="EAN8">EAN-8</option>
+          <option value="CODE39">CODE39</option>
+          <option value="ITF14">ITF-14</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Bar width</label>
+        <input type="number" id="barWidth" value="2" min="1" max="4" step="0.5">
+      </div>
+      <div class="field">
+        <label>Height (px)</label>
+        <input type="number" id="barHeight" value="100" min="40" max="300">
+      </div>
+      <div class="field">
+        <label>Show text</label>
+        <select id="showText">
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="barcodeStage">
+      <svg id="barcodeSvg"></svg>
+    </div>
+
+    <div class="actions-row" style="justify-content:center;margin-top:20px;">
+      <button class="btn btn-gold" id="downloadPngBtn">⬇ Download PNG</button>
+      <button class="btn btn-outline" id="downloadSvgBtn">⬇ Download SVG</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Barcodes are generated locally in your browser — nothing is uploaded.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  var valueInput = document.getElementById('value');
+  var formatSel = document.getElementById('format');
+  var barWidth = document.getElementById('barWidth');
+  var barHeight = document.getElementById('barHeight');
+  var showText = document.getElementById('showText');
+  var svg = document.getElementById('barcodeSvg');
+  var downloadPngBtn = document.getElementById('downloadPngBtn');
+  var downloadSvgBtn = document.getElementById('downloadSvgBtn');
+
+  function render() {
+    try {
+      JsBarcode(svg, valueInput.value || '123456789012', {
+        format: formatSel.value,
+        width: parseFloat(barWidth.value) || 2,
+        height: parseInt(barHeight.value) || 100,
+        displayValue: showText.value === 'true',
+        margin: 10
+      });
+    } catch (err) {
+      // invalid value for chosen format — leave previous render
+    }
+  }
+
+  [valueInput, formatSel, barWidth, barHeight, showText].forEach(function (el) {
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  downloadSvgBtn.addEventListener('click', function () {
+    var svgData = new XMLSerializer().serializeToString(svg);
+    var blob = new Blob([svgData], { type: 'image/svg+xml' });
+    downloadBlob(blob, 'barcode.svg');
+  });
+
+  downloadPngBtn.addEventListener('click', function () {
+    var svgData = new XMLSerializer().serializeToString(svg);
+    var svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(svgBlob);
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = img.width * 2;
+      canvas.height = img.height * 2;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (blob) { downloadBlob(blob, 'barcode.png'); });
+    };
+    img.src = url;
+  });
+
+  render();
+</script>
+</body>
+</html>

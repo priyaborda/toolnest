@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop PDF Online Free — ToolNest</title>
+<meta name="description" content="Crop margins or trim a PDF's page area for free, right in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  #cropStage{position:relative;display:inline-block;line-height:0;margin:0 auto;}
+  #pageCanvas{display:block;max-width:100%;border:1px solid var(--border);}
+  #selection{
+    position:absolute;border:2px dashed #a9792f;background:rgba(169,121,47,0.15);cursor:move;
+  }
+  .stage-wrap{text-align:center;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="logo"><span class="logo-mark">TN</span>Tool<span>Nest</span></a>
+    <nav class="main-nav">
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#other-tools">Other Tools</a>
+      <a href="../index.html#calculators">Calculators</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#pdf-tools">PDF Tools</a> / Crop PDF</div>
+  <div class="tool-header">
+    <h1>✂️ Crop PDF</h1>
+    <p>Drag to select the area to keep — the same crop is applied to every page.</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="dropzone" id="dropzone">
+      <div class="dz-icon">📄</div>
+      <p><strong>Click to choose a PDF file</strong> or drag &amp; drop here</p>
+      <input type="file" id="fileInput" accept="application/pdf" hidden>
+    </div>
+
+    <div id="fileInfo" class="file-list"></div>
+
+    <div class="stage-wrap" id="stageWrap" style="display:none;">
+      <div id="cropStage">
+        <canvas id="pageCanvas"></canvas>
+        <div id="selection"></div>
+      </div>
+      <p class="note" style="display:inline-block;">Drag on the page preview to draw a crop box (applied to all pages).</p>
+      <div class="actions-row" style="justify-content:center;">
+        <button class="btn btn-gold" id="cropBtn">Crop PDF</button>
+        <button class="btn btn-outline" id="clearBtn">Choose Another File</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="progress-label">Cropping pages…</div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="ok-icon">✅</div>
+      <h3>Cropped!</h3>
+      <button class="btn btn-gold mt-20" id="downloadBtn">⬇ Download Cropped PDF</button>
+    </div>
+
+    <p class="note">🔒 Privacy: Your PDF is processed locally in your browser — nothing is uploaded.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span class="footer-year"></span> ToolNest. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var stageWrap = document.getElementById('stageWrap');
+  var pageCanvas = document.getElementById('pageCanvas');
+  var selection = document.getElementById('selection');
+  var cropBtn = document.getElementById('cropBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressFill = document.getElementById('progressFill');
+  var resultBox = document.getElementById('resultBox');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var currentFile = null, resultBlob = null, originalBytes = null;
+  var sel = null;
+
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
+  dropzone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (this.files[0]) handleFile(this.files[0]);
+    this.value = '';
+  });
+
+  async function handleFile(f) {
+    if (f.type !== 'application/pdf') { alert('Please select a PDF file.'); return; }
+    currentFile = f;
+    originalBytes = await f.arrayBuffer();
+    fileInfo.innerHTML = '<div class="file-item"><div class="fi-name">📄 <span>' + f.name + '</span></div><small style="color:#6b6a5c;">' + fmtBytes(f.size) + '</small></div>';
+    resultBox.classList.remove('show');
+    sel = null;
+    selection.style.display = 'none';
+
+    var pdf = await pdfjsLib.getDocument({ data: originalBytes.slice(0) }).promise;
+    var page = await pdf.getPage(1);
+    var viewport = page.getViewport({ scale: 1.2 });
+    pageCanvas.width = viewport.width;
+    pageCanvas.height = viewport.height;
+    await page.render({ canvasContext: pageCanvas.getContext('2d'), viewport: viewport }).promise;
+    stageWrap.style.display = 'block';
+  }
+
+  clearBtn.addEventListener('click', function () {
+    currentFile = null; fileInfo.innerHTML = ''; stageWrap.style.display = 'none'; resultBox.classList.remove('show');
+  });
+
+  var stage = document.getElementById('cropStage');
+  var dragMode = null, startX, startY, origSel;
+
+  stage.addEventListener('mousedown', function (e) {
+    var rect = stage.getBoundingClientRect();
+    var x = e.clientX - rect.left, y = e.clientY - rect.top;
+
+    if (sel && e.target === selection) {
+      dragMode = 'move';
+      startX = x; startY = y;
+      origSel = Object.assign({}, sel);
+    } else {
+      dragMode = 'new';
+      sel = { x: x, y: y, w: 0, h: 0 };
+      startX = x; startY = y;
+      selection.style.display = 'block';
+      renderSel();
+    }
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', function (e) {
+    if (!dragMode) return;
+    var rect = stage.getBoundingClientRect();
+    var x = Math.min(Math.max(e.clientX - rect.left, 0), rect.width);
+    var y = Math.min(Math.max(e.clientY - rect.top, 0), rect.height);
+
+    if (dragMode === 'new') {
+      sel.w = x - startX;
+      sel.h = y - startY;
+    } else if (dragMode === 'move') {
+      var dx = x - startX, dy = y - startY;
+      sel.x = origSel.x + dx;
+      sel.y = origSel.y + dy;
+    }
+    renderSel();
+  });
+
+  window.addEventListener('mouseup', function () { dragMode = null; });
+
+  function renderSel() {
+    var x = sel.w < 0 ? sel.x + sel.w : sel.x;
+    var y = sel.h < 0 ? sel.y + sel.h : sel.y;
+    selection.style.left = x + 'px';
+    selection.style.top = y + 'px';
+    selection.style.width = Math.abs(sel.w) + 'px';
+    selection.style.height = Math.abs(sel.h) + 'px';
+  }
+
+  cropBtn.addEventListener('click', async function () {
+    if (!sel || Math.abs(sel.w) < 5 || Math.abs(sel.h) < 5) { alert('Please drag to select a crop area first.'); return; }
+    progressWrap.style.display = 'block';
+    progressFill.style.width = '25%';
+    cropBtn.disabled = true;
+
+    try {
+      var rect = stage.getBoundingClientRect();
+      var fracX = (sel.w < 0 ? sel.x + sel.w : sel.x) / pageCanvas.width;
+      var fracY = (sel.h < 0 ? sel.y + sel.h : sel.y) / pageCanvas.height;
+      var fracW = Math.abs(sel.w) / pageCanvas.width;
+      var fracH = Math.abs(sel.h) / pageCanvas.height;
+
+      var pdf = await PDFLib.PDFDocument.load(originalBytes, { ignoreEncryption: true });
+      var pages = pdf.getPages();
+
+      pages.forEach(function (page, i) {
+        var { width, height } = page.getSize();
+        var cropX = fracX * width;
+        var cropW = fracW * width;
+        var cropH = fracH * height;
+        var cropY = height - (fracY * height) - cropH;
+        page.setCropBox(cropX, cropY, cropW, cropH);
+        progressFill.style.width = Math.round(((i + 1) / pages.length) * 60 + 25) + '%';
+      });
+
+      var outBytes = await pdf.save();
+      resultBlob = new Blob([outBytes], { type: 'application/pdf' });
+      progressFill.style.width = '100%';
+      setTimeout(function () {
+        progressWrap.style.display = 'none';
+        resultBox.classList.add('show');
+      }, 250);
+    } catch (err) {
+      alert('Something went wrong: ' + err.message);
+      progressWrap.style.display = 'none';
+    }
+    cropBtn.disabled = false;
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (resultBlob) downloadBlob(resultBlob, currentFile.name.replace(/\.pdf$/i, '') + '-cropped.pdf');
+  });
+</script>
+</body>
+</html>
