@@ -190,6 +190,7 @@
       </div>
     </div>
 
+    <p id="barcodeError" class="note" style="display:none;background:#fbe7e2;border-color:#e3b3a4;color:var(--danger);"></p>
     <div id="barcodeStage">
       <svg id="barcodeSvg"></svg>
     </div>
@@ -323,6 +324,7 @@
   var barHeight = document.getElementById('barHeight');
   var showText = document.getElementById('showText');
   var svg = document.getElementById('barcodeSvg');
+  var errorMsg = document.getElementById('barcodeError');
   var downloadPngBtn = document.getElementById('downloadPngBtn');
   var downloadSvgBtn = document.getElementById('downloadSvgBtn');
 
@@ -335,8 +337,12 @@
         displayValue: showText.value === 'true',
         margin: 10
       });
+      errorMsg.style.display = 'none';
     } catch (err) {
-      // invalid value for chosen format — leave previous render
+      // invalid value for chosen format — keep previous render but warn, so
+      // the user can't mistake a stale barcode for one matching their input
+      errorMsg.textContent = '⚠ "' + valueInput.value + '" is not a valid ' + formatSel.value + ' value — showing the last valid barcode below until you fix it.';
+      errorMsg.style.display = 'block';
     }
   }
 

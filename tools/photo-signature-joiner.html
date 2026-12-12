@@ -156,7 +156,7 @@
         <label>Photo</label>
         <div class="dropzone" id="dropzonePhoto" style="padding:24px;">
           <div class="dz-icon" aria-hidden="true">🙂</div>
-          <p><strong>Click to choose photo</strong></p>
+          <p><strong>Click to choose photo</strong> or drag &amp; drop</p>
           <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
         </div>
         <div id="photoInfo" class="file-list"></div>
@@ -165,7 +165,7 @@
         <label>Signature</label>
         <div class="dropzone" id="dropzoneSig" style="padding:24px;">
           <div class="dz-icon" aria-hidden="true">✍️</div>
-          <p><strong>Click to choose signature</strong></p>
+          <p><strong>Click to choose signature</strong> or drag &amp; drop</p>
           <input type="file" id="sigInput" accept="image/jpeg,image/png,image/webp" hidden>
         </div>
         <div id="sigInfo" class="file-list"></div>
@@ -337,6 +337,16 @@
 
   dropzonePhoto.addEventListener('click', function () { photoInput.click(); });
   dropzoneSig.addEventListener('click', function () { sigInput.click(); });
+
+  [[dropzonePhoto, 'photo'], [dropzoneSig, 'sig']].forEach(function (pair) {
+    var zone = pair[0], kind = pair[1];
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', function () { zone.classList.remove('dragover'); });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault(); zone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) loadInto(e.dataTransfer.files[0], kind);
+    });
+  });
 
   photoInput.addEventListener('change', function () {
     if (this.files[0]) loadInto(this.files[0], 'photo');
