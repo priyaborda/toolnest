@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coming Soon — ToolNest</title>
+<title>Page Not Found — ToolNest</title>
+<meta name="robots" content="noindex,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -122,10 +123,10 @@
 </header>
 
 <main class="container" id="main-content">
-  <div class="breadcrumb"><a href="index.html">Home</a> / Coming Soon</div>
+  <div class="breadcrumb"><a href="index.html">Home</a> / Page Not Found</div>
   <div class="tool-header">
-    <h1 id="toolName">This tool</h1>
-    <p>is coming soon! We're working on it as part of our next update. Meanwhile, explore the tools that are already live below.</p>
+    <h1 id="toolName">Page not found</h1>
+    <p id="toolMsg">The page you're looking for doesn't exist or may have moved. Explore the tools that are already live below.</p>
   </div>
   <div class="text-center mt-20">
     <a href="index.html" class="btn btn-gold">⬅ Back to all tools</a>
@@ -202,7 +203,10 @@
 <script>
   var params = new URLSearchParams(window.location.search);
   var tool = params.get('tool');
-  if (tool) document.getElementById('toolName').textContent = tool + ' — Coming Soon';
+  if (tool) {
+    document.getElementById('toolName').textContent = tool + ' — Coming Soon';
+    document.getElementById('toolMsg').textContent = "We're working on it as part of our next update. Meanwhile, explore the tools that are already live below.";
+  }
 </script>
 </body>
 </html>
